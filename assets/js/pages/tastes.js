@@ -106,9 +106,7 @@ const skinSrc = (id) => { const s = store.skinById(id); return s?.art || s?.port
 const verOf = (v) => (store.state.game.versions || []).find((x) => x.id === v);
 /** 스토리 배너: 위키 배너가 아직 없으면 그 버전 대표 그림으로 */
 // 위키 배너가 아직 없는 스토리에 임시로 쓰는 배너 [그림, 세로 위치(0 위 ~ 1 아래)]
-const BANNER_EXTRA = {
-  'mainevent-rekindled-games-of-the-summer-gold-sea': ['assets/img/story-extra/mainevent-rekindled-games-of-the-summer-gold-sea.webp', 0.12],
-};
+const BANNER_EXTRA = {};
 const storySrc = (id) => {
   const s = store.storyById(id); if (!s) return null;
   return s.banner || BANNER_EXTRA[id]?.[0] || (s.version ? `assets/img/ver/${s.version}/key.webp` : null);

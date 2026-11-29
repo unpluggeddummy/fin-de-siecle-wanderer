@@ -3,6 +3,10 @@
 name: 위키 고화질 그림 받기
 
 on:
+  # 받을 그림 목록에 새 그림을 적으면 바로 받는다
+  push:
+    branches: [main]
+    paths: [data/raw/wiki/images.json]
   workflow_dispatch:
     inputs:
       redo:

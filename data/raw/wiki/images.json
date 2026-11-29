@@ -5017,5 +5017,12 @@
 "max_w": 1600,
 "max_h": null,
 "quality": 90
+},
+{
+"url": "https://static.wikia.nocookie.net/reverse1999/images/d/d7/Rekindled%21_Games_of_the_Summer-Gold_Sea_Banner.png",
+"dst": "assets/img/story/mainevent-rekindled-games-of-the-summer-gold-sea.webp",
+"max_w": 1600,
+"max_h": null,
+"quality": 90
 }
 ]
