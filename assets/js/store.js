@@ -12,6 +12,7 @@ export const SECTIONS = {
   gacha:     { file: 'data/user/gacha.json',     label: '모집 기록',     def: () => ({ pity: 0, pityLimit: 70, guaranteed: false, currencies: [{ name: '순결의 빗방울', amount: 0 }, { name: '순수의 빗방울', amount: 0 }, { name: '모노로그', amount: 0 }, { name: '데카로그', amount: 0 }], banners: [], wishlist: [] }) },
   stories:   { file: 'data/user/stories.json',   label: '스토리 후기',   def: () => ({ posts: [], ratings: {}, read: {} }) },
   profile:   { file: 'data/user/profile.json',   label: '소개',         def: () => defaultProfile() },
+  resonance: { file: 'data/user/resonance.json', label: '공명 배치',     def: () => ({ layouts: {} }) },
   settings:  { file: 'data/user/settings.json',  label: '설정',         def: () => ({ title: '세기말의 방랑자', titleEn: 'Fin de Siècle Wanderer', subtitle: '리버스: 1999 개인 기록', showNames: false, server: '한섭' }) },
 };
 
@@ -58,7 +59,7 @@ function emit(kind) { for (const fn of listeners) fn(kind); }
 function draftGet(k) { try { return localStorage.getItem(DRAFT + k); } catch { return null; } }
 function draftSet(k, v) { try { v === null ? localStorage.removeItem(DRAFT + k) : localStorage.setItem(DRAFT + k, v); } catch { /* 무시 */ } }
 
-async function getJSON(url) {
+export async function getJSON(url) {
   const res = await fetch(url, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`${url} (${res.status})`);
   return res.json();

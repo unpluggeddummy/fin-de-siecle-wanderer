@@ -95,6 +95,7 @@ jobs:
         continue-on-error: true
         run: |
           python scripts/build_skills.py --global ../src/global --out .
+          python scripts/build_resonance.py --global ../src/global --out .
           python scripts/game_profiles.py --global ../src/global --out .
 
       - name: 갈기의 게시판 특별 관찰 (협동 스킬·출품작 태그)

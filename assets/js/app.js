@@ -20,6 +20,7 @@ const pages = {
   codex: () => import('./pages/codex.js'),
   tastes: () => import('./pages/tastes.js'),
   transcripts: () => import('./pages/transcripts.js'),
+  resonance: () => import('./pages/resonance.js'),
   observe: () => import('./pages/observe.js'),
   settings: () => import('./pages/settings.js'),
 };
@@ -209,6 +210,8 @@ function updateHeader() {
   if (stTab) stTab.hidden = !gh.hasToken(); // 폭풍우 연표: 아직 정리 중이라 토큰을 연결한 기기에서만
   const txTab = document.querySelector('[data-tx-tab]');
   if (txTab) txTab.hidden = !gh.hasToken(); // 대사집: 토큰을 연결한 기기에서만
+  const rzTab = document.querySelector('[data-rz-tab]');
+  if (rzTab) rzTab.hidden = !gh.hasToken(); // 공명 배치: 토큰을 연결한 기기에서만
 }
 
 window.addEventListener('beforeunload', (e) => {
