@@ -1,5 +1,5 @@
 // 덱 프리셋 — 자주 쓰는 조합 저장 (갈기의 게시판에서 불러올 수 있음)
-import { h, drawer, field, uid, chip, fill, toast } from '../ui.js';
+import { h, drawer, field, uid, chip, fill, toast, img } from '../ui.js';
 import * as store from '../store.js';
 import { rerender } from '../app.js';
 import { recordsForDeck } from './bulletin.js';
@@ -7,7 +7,8 @@ import { teamView, teamEditor, charSelect, afImg } from '../components.js';
 import { check, recommend, AF_KO } from '../deckcheck.js';
 
 const TAGS = ['고득점', '갈기의 게시판', '심층', '한계 돌파', '스토리', '현실', '정신', '연습용'];
-const view = { tag: null, recOpen: false, rec: { core: [null, null], boss: '', dmg: '', mode: 'balanced' }, results: null };
+let metaP = null;
+const view = { tag: null, recOpen: false, metaOpen: false, metaKind: null, rec: { core: [null, null], boss: '', dmg: '', mode: 'balanced' }, results: null };
 const LV = { bad: '✕', warn: '!', good: '✓', info: '·' };
 
 /** 분석에 쓰는 정보 묶음 */
@@ -51,6 +52,7 @@ export function render(root) {
       h('div', h('h1', h('span.en', 'Teams'), '덱'), h('p', '자주 쓰는 조합을 저장해 두고, 갈기의 게시판 기록을 남길 때 그대로 불러옵니다.')),
       h('button.btn.primary.edit-only', { type: 'button', onclick: () => edit(null) }, '새 덱'),
     ),
+    metaPanel(),
     recPanel(),
     tags.length ? h('div.toolbar', h('div.chips', chip('전체', !view.tag, () => { view.tag = null; rerender(); }),
       tags.map((t) => chip(t, view.tag === t, () => { view.tag = t; rerender(); })))) : null,
@@ -190,4 +192,59 @@ function edit(deck) {
   ];
   commit();
   const d = drawer({ title: isNew ? '새 덱' : cur.name, body, foot, wide: true, onClose: () => rerender() });
+}
+
+/* ── 메타 조합 (커뮤니티 기록) ─────────────────────── */
+const hasEu = (r) => !!(r && ((r.euphorias || []).length || r.euphoria));
+/** 슬롯 상태: 2 = 보유(광상 조건까지), 1 = 보유했지만 광상 없음, 0 = 미보유 */
+function optState(o) {
+  const r = store.charRecord(o.id);
+  if (!r?.owned) return 0;
+  return o.eu && !hasEu(r) ? 1 : 2;
+}
+function metaPanel() {
+  const body = h('div.dc-rec-body', h('p.faint', '불러오는 중…'));
+  const det = h('details.panel.dc-panel', { open: view.metaOpen, ontoggle: (e) => { view.metaOpen = e.target.open; if (e.target.open) draw(); } },
+    h('summary', h('b', '메타 조합'), h('small.faint', ' 아카라이브·빌리빌리 등에서 모은 조합, 내 보유 상황과 비교')), body);
+  const draw = () => {
+    metaP ||= store.getJSON('data/game/meta-teams.json').catch(() => null);
+    metaP.then((data) => {
+      if (!data?.comps?.length) { fill(body, h('p.muted', '메타 조합 기록이 없어요.')); return; }
+      const rows = data.comps.map((cp) => {
+        // 슬롯마다 가장 잘 갖춘 선택지를 고른다
+        const picks = cp.members.map((slot) => slot.reduce((best, o) => (optState(o) > optState(best) ? o : best), slot[0]));
+        const ready = picks.filter((o) => optState(o) === 2).length;
+        return { cp, picks, ready };
+      });
+      const kinds = [...new Set(data.comps.map((c) => c.kind))];
+      const list = rows.filter((x) => !view.metaKind || x.cp.kind === view.metaKind)
+        .sort((a, b) => b.ready - a.ready || (b.cp.source.date || '').localeCompare(a.cp.source.date || ''));
+      const STATE = ['미보유', '광상 필요', '보유'];
+      fill(body,
+        h('p.faint', { style: { margin: '0 0 10px', fontSize: '13px' } }, `조합마다 출처와 날짜를 달아 뒀어요. 내가 가진 출품작이 많은 조합부터 보여요. 기록 ${data.updated}.`),
+        h('div.chips', { style: { marginBottom: '12px' } }, chip('전체', !view.metaKind, () => { view.metaKind = null; draw(); }),
+          kinds.map((k) => chip(k, view.metaKind === k, () => { view.metaKind = k; draw(); }))),
+        h('div.mt-list', list.map(({ cp, picks, ready }) => h('article.deck.mt-card',
+          h('header.mt-head', h('h3', cp.name), h('span.tag', cp.kind), h('b.mt-ready', { class: ready === 4 ? 'full' : '' }, `${ready}/4`)),
+          h('div.mt-slots', cp.members.map((slot, i) => {
+            const o = picks[i]; const c = store.charById(o.id); const st = optState(o);
+            const alts = slot.filter((x) => x !== o).map((x) => store.charName(store.charById(x.id)) + (x.eu ? '(광상)' : ''));
+            return h('div.mt-slot', { class: 'st' + st },
+              img(store.charPortrait(c), store.charName(c), 'c'),
+              h('span.sn', store.charName(c), o.eu ? h('em', ' 광상') : null),
+              h('small', STATE[st]),
+              alts.length ? h('small.faint', '또는 ' + alts.join(', ')) : null);
+          })),
+          cp.note ? h('p.mt-note', cp.note) : null,
+          h('p.mt-src', '출처: ', cp.source.url ? h('a', { href: cp.source.url, target: '_blank', rel: 'noopener' }, cp.source.label) : cp.source.label,
+            ` · ${cp.source.date}`, cp.source.server ? ` · ${cp.source.server}` : ''),
+          h('div', h('button.btn.small.edit-only', { type: 'button', onclick: () => {
+            const members = picks.map((o) => ({ char: o.id, psychube: store.psyList(store.charRecord(o.id))[0] || null }));
+            store.update('decks', (s) => { s.decks.push({ id: uid(), name: cp.name, tags: ['메타'], members, boss: '', note: `${cp.source.label} (${cp.source.date})` }); });
+            toast('덱으로 저장했어요');
+          } }, '덱으로 저장'))))));
+    });
+  };
+  if (view.metaOpen) draw();
+  return det;
 }
