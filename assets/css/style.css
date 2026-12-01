@@ -1081,6 +1081,8 @@ img[src*="img/npc/"]:not([src*="/full"]):not([src*="/live2d"]) { height: 100% !i
 /* 스킬 */
 .skill-block { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
 .skill-block > .code { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); margin: 0 0 8px; }
+.sk-unofficial { font-size: 12.5px; line-height: 1.6; color: var(--paper-dim); border-left: 2px solid var(--line-strong); padding: 2px 0 2px 10px; margin: 0 0 10px; }
+.sk-unofficial b { color: var(--paper); font-weight: 600; margin-right: 4px; }
 .sk-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .sk-card { border: 1px solid var(--line); background: var(--ink-2); padding: 10px 12px; display: grid; gap: 6px; align-content: start; }
 .sk-card.ult { border-color: rgba(216,181,106,.45); background: linear-gradient(rgba(216,181,106,.06), transparent 60%), var(--ink-2); }

@@ -202,14 +202,17 @@ export function skillBlock(c) {
       return [bar, body];
     };
     const ROM = ['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];
-    box.replaceChildren(
+    const uo = s.unofficial;
+    box.replaceChildren(...[
       h('p.code', 'Skills'),
+      uo ? h('p.sk-unofficial', h('b', '비공식 번역'), ' ', uo.note || '') : null,
       h('div.sk-grid',
         s.skills.map((k, i) => h('div.sk-card', h('header', h('span.sk-tag', `주문 ${i + 1}`), h('b', k.name)), ...lvTabs(k.levels))),
-        s.ultimate ? h('div.sk-card.ult', h('header', h('span.sk-tag', '최종 술식'), h('b', s.ultimate.name)), text(s.ultimate.desc)) : null),
+        s.ultimate ? h('div.sk-card.ult', h('header', h('span.sk-tag', '최종 술식'), h('b', s.ultimate.name)), text(s.ultimate.desc)) : null,
+        (s.extras || []).map((k) => h('div.sk-card', h('header', h('span.sk-tag', k.tag), h('b', k.name)), text(k.desc)))),
       s.insight.length ? h('div.sk-sec', h('h4', '통찰 패시브', owned ? h('small', ` 지금 통찰 ${ROM[rec.insight || 0] || 0}`) : null),
         h('ol.sk-steps', s.insight.map((p) => h('li', { class: owned && (rec.insight || 0) >= p.lv ? 'on' : '' },
-          h('span.sk-step', `통찰 ${ROM[p.lv]}`), h('div', h('b', p.name), text(p.desc)))))) : null,
+          h('span.sk-step', p.lv ? `통찰 ${ROM[p.lv]}` : '기본'), h('div', h('b', p.name), text(p.desc)))))) : null,
       s.portray.length ? h('div.sk-sec', h('h4', '형상 (중복 획득 강화)', owned ? h('small', ` 지금 P${rec.portray || 0}`) : null),
         h('ol.sk-steps', s.portray.map((p) => h('li', { class: owned && (rec.portray || 0) >= p.lv ? 'on' : '' },
           h('span.sk-step', `P${p.lv}`), text(p.desc))))) : null,
@@ -220,8 +223,9 @@ export function skillBlock(c) {
           return h('div.sk-euph', h('b', `광상 ${ROM[e.id] || e.id}`, eu?.name ? ` · ${eu.name}` : '', mine ? h('small', ` 장착 중 · ${rec.euphoriaLevel || 0}단계`) : null),
             h('ol.sk-steps', e.levels.map((l) => h('li', { class: mine && (rec.euphoriaLevel || 0) >= l.lv ? 'on' : '' }, h('span.sk-step', `${l.lv}단계`), text(l.desc)))));
         })) : null,
-      h('p.faint', { style: { fontSize: '12px', margin: '8px 0 0' } }, '[ ]로 표시된 용어를 누르면 뜻이 나와요. 출처: 게임 데이터(글로벌 한국어).'),
-    );
+      h('p.faint', { style: { fontSize: '12px', margin: '8px 0 0' } }, '[ ]로 표시된 용어를 누르면 뜻이 나와요. 출처: ',
+        uo ? [h('a', { href: uo.url, target: '_blank', rel: 'noopener' }, uo.source), ' (비공식 번역, 공식 한국어가 나오면 바뀌어요)'] : '게임 데이터(글로벌 한국어)', '.'),
+    ].filter((x) => x != null));
   });
   return box;
 }

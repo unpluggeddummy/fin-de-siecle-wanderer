@@ -276,7 +276,16 @@ export const currentVersion = () => {
 /** 스킬 설명은 크니까 처음 필요할 때 불러온다 */
 let skillsP = null;
 export function loadSkills() {
-  skillsP ||= getJSON('data/game/skills.json').then((d) => { state.game.skills = d; return d; }).catch(() => ({ chars: {}, glossary: {} }));
+  skillsP ||= Promise.all([
+    getJSON('data/game/skills.json').catch(() => ({ chars: {}, glossary: {} })),
+    // 공식 한국어가 나오기 전 출품작의 비공식 번역 — 공식 문구가 있으면 공식이 먼저
+    getJSON('data/game/skills-unofficial.json').catch(() => null),
+  ]).then(([d, u]) => {
+    d.chars ||= {}; d.glossary ||= {};
+    for (const [id, s] of Object.entries(u?.chars || {})) if (!d.chars[id]) d.chars[id] = s;
+    for (const [k, v] of Object.entries(u?.glossary || {})) if (!d.glossary[k]) d.glossary[k] = v;
+    state.game.skills = d; return d;
+  });
   return skillsP;
 }
 export const profileOf = (id) => state.game.profiles?.[id] || null;
