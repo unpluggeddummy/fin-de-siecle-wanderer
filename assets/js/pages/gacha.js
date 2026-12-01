@@ -110,10 +110,10 @@ function editBanner(b) {
   const picker = h('details.form-row.su-picker', { ontoggle: (e) => { if (e.target.open && !pickList.childElementCount) drawPick(); } },
     h('summary', ref ? `배너: ${ref.name.ko || ref.name.en} (${ref.version}) — 바꾸기` : '배너 도감에서 고르기 (그림·픽업 출품작이 같이 붙어요)'), pickList);
   const drawPick = () => fill(pickList, [...(store.state.game.versions || [])].sort((a, b) => store.verNum(b.id) - store.verNum(a.id)).map((v) => {
-    const l = v.summons.filter((x) => x.six.length);
+    const l = v.summons.filter((x) => x.six.length || ['select', 'ripples'].includes(x.kind));  // 호수의 선물·물결은 픽업 6성이 정해져 있지 않음
     return l.length ? h('div.su-pick-ver', h('b', store.verLabel(v.id, true)), h('div', l.map((x) => h('button', { type: 'button', 'aria-pressed': String(cur.ref === x.id), title: x.name.ko || x.name.en,
       onclick: () => {
-        cur.ref = x.id; cur.name = x.name.ko || x.name.en; cur.version = v.id; cur.type = x.rerun ? '복각' : ['ripples', 'select'].includes(x.kind) ? '상시' : '한정';
+        cur.ref = x.id; cur.name = x.name.ko || x.name.en; cur.version = v.id; cur.type = x.rerun ? '복각' : x.kind === 'ripples' ? '상시' : '한정';  // 호수의 선물은 한정 이벤트 모집
         commit(); d.close(); editBanner(store.state.user.gacha.banners.find((y) => y.id === cur.id));
       } }, x.banner ? h('img', { src: x.banner, alt: '', loading: 'lazy' }) : null, h('span', x.name.ko || x.name.en))))) : null;
   }));

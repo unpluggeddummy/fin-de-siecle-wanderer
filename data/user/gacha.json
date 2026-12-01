@@ -236,7 +236,7 @@
   },
   {
    "id": "mw90z7njwr32d",
-   "ref": "3.9:m-ripples",
+   "ref": "3.9:pool39112",
    "name": "호수의 물결",
    "type": "상시",
    "start": "2026-11-07",
@@ -283,6 +283,17 @@
     }
    ],
    "note": ""
+  },
+  {
+   "id": "kbk4oevf",
+   "name": "호수의 선물",
+   "type": "한정",
+   "start": "2026-12-01",
+   "version": "3.9",
+   "pulls": 0,
+   "results": [],
+   "note": "",
+   "ref": "3.9:pool39111"
   }
  ],
  "wishlist": [
