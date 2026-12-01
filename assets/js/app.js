@@ -21,6 +21,7 @@ const pages = {
   tastes: () => import('./pages/tastes.js'),
   transcripts: () => import('./pages/transcripts.js'),
   resonance: () => import('./pages/resonance.js'),
+  meta: () => import('./pages/meta.js'),
   observe: () => import('./pages/observe.js'),
   settings: () => import('./pages/settings.js'),
 };
@@ -212,6 +213,8 @@ function updateHeader() {
   if (txTab) txTab.hidden = !gh.hasToken(); // 대사집: 토큰을 연결한 기기에서만
   const rzTab = document.querySelector('[data-rz-tab]');
   if (rzTab) rzTab.hidden = !gh.hasToken(); // 공명 배치: 토큰을 연결한 기기에서만
+  const mtTab = document.querySelector('[data-meta-tab]');
+  if (mtTab) mtTab.hidden = !gh.hasToken(); // 메타 조합: 토큰을 연결한 기기에서만
 }
 
 window.addEventListener('beforeunload', (e) => {
