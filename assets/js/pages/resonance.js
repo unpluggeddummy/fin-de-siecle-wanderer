@@ -50,7 +50,8 @@ export async function render(root) {
   const chars = store.state.game.characters.filter((c) => res.heroes[c.id]);
   const owned = (c) => !!store.charRecord(c.id)?.owned;
   chars.sort((a, b) => owned(b) - owned(a) || b.rarity - a.rarity || store.charName(a).localeCompare(store.charName(b), 'ko'));
-  if (!ui.cid || !res.heroes[ui.cid]) { ui.cid = (chars.find(owned) || chars[0]).id; loadLayout(); }
+  if (store.state.rzFocus && res.heroes[store.state.rzFocus]) { ui.cid = store.state.rzFocus; delete store.state.rzFocus; loadLayout(); }
+  else if (!ui.cid || !res.heroes[ui.cid]) { ui.cid = (chars.find(owned) || chars[0]).id; loadLayout(); }
 
   function draw() {
     const c = store.state.game.characters.find((x) => x.id === ui.cid);
