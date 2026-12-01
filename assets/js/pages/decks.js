@@ -195,6 +195,27 @@ function edit(deck) {
 }
 
 /* ── 메타 조합 (커뮤니티 기록) ─────────────────────── */
+// 얼굴 위치(data/game/faces.json: 그림 경로 → [cx, cy, 얼굴 너비], 그림 비율)로 정사각형 흉상을 자른다
+let FACES = null; let FACE_RATIO = 0.42; let facesP = null;
+const loadFaces = () => (facesP ||= store.getJSON('data/game/faces.json').then((d) => { FACES = { ...(d.auto || {}), ...(d.manual || {}) }; if (d.meta?.face) FACE_RATIO = d.meta.face; }).catch(() => { FACES = {}; }));
+function faceImg(src, alt) {
+  const im = h('img', { alt, loading: 'lazy', decoding: 'async' });
+  const box = h('span.mt-face', im);
+  const place = () => {
+    const W = im.naturalWidth; const H = im.naturalHeight;
+    if (!W || !H) return;
+    const f = FACES?.[src];
+    if (!f) { im.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:50% 12%'; return; }
+    let s = (f[2] * W) / FACE_RATIO; s = Math.min(s, W, H);
+    let sx = f[0] * W - s / 2; let sy = f[1] * H - s * 0.4;
+    sx = Math.max(0, Math.min(W - s, sx)); sy = Math.max(0, Math.min(H - s, sy));
+    // 칸 크기에 상관없이 맞도록 % 로
+    const pc = (v) => `${(v / s) * 100}%`;
+    im.style.cssText = `position:absolute;max-width:none;width:${pc(W)};height:${pc(H)};left:${pc(-sx)};top:${pc(-sy)}`;
+  };
+  loadFaces().then(() => { im.onload = place; im.src = src; if (im.complete) place(); });
+  return box;
+}
 const hasEu = (r) => !!(r && ((r.euphorias || []).length || r.euphoria));
 /** 슬롯 상태: 2 = 보유(광상 조건까지), 1 = 보유했지만 광상 없음, 0 = 미보유 */
 function optState(o) {
@@ -218,10 +239,10 @@ function metaPanel() {
       });
       const kinds = [...new Set(data.comps.map((c) => c.kind))];
       const list = rows.filter((x) => !view.metaKind || x.cp.kind === view.metaKind)
-        .sort((a, b) => b.ready - a.ready || (b.cp.source.date || '').localeCompare(a.cp.source.date || ''));
+        .sort((a, b) => b.ready - a.ready);
       const STATE = ['미보유', '광상 필요', '보유'];
       fill(body,
-        h('p.faint', { style: { margin: '0 0 10px', fontSize: '13px' } }, `조합마다 출처와 날짜를 달아 뒀어요. 내가 가진 출품작이 많은 조합부터 보여요. 기록 ${data.updated}.`),
+        h('p.faint', { style: { margin: '0 0 10px', fontSize: '13px' } }, '커뮤니티에서 많이 쓰는 조합이에요. 내가 가진 출품작이 많은 조합부터 보여요. 테두리가 금색이면 보유, 붉은색이면 광상이 필요, 흑백이면 미보유예요.'),
         h('div.chips', { style: { marginBottom: '12px' } }, chip('전체', !view.metaKind, () => { view.metaKind = null; draw(); }),
           kinds.map((k) => chip(k, view.metaKind === k, () => { view.metaKind = k; draw(); }))),
         h('div.mt-list', list.map(({ cp, picks, ready }) => h('article.deck.mt-card',
@@ -230,17 +251,16 @@ function metaPanel() {
             const o = picks[i]; const c = store.charById(o.id); const st = optState(o);
             const alts = slot.filter((x) => x !== o).map((x) => store.charName(store.charById(x.id)) + (x.eu ? '(광상)' : ''));
             return h('div.mt-slot', { class: 'st' + st },
-              img(store.charPortrait(c), store.charName(c), 'c'),
+              faceImg(store.charPortrait(c), store.charName(c)),
               h('span.sn', store.charName(c), o.eu ? h('em', ' 광상') : null),
               h('small', STATE[st]),
               alts.length ? h('small.faint', '또는 ' + alts.join(', ')) : null);
           })),
-          cp.note ? h('p.mt-note', cp.note) : null,
-          h('p.mt-src', '출처: ', cp.source.url ? h('a', { href: cp.source.url, target: '_blank', rel: 'noopener' }, cp.source.label) : cp.source.label,
-            ` · ${cp.source.date}`, cp.source.server ? ` · ${cp.source.server}` : ''),
+          cp.how ? h('div.mt-note', h('b', '사용법'), h('p', cp.how)) : null,
+          cp.pros ? h('div.mt-note', h('b', '장점'), h('p', cp.pros)) : null,
           h('div', h('button.btn.small.edit-only', { type: 'button', onclick: () => {
             const members = picks.map((o) => ({ char: o.id, psychube: store.psyList(store.charRecord(o.id))[0] || null }));
-            store.update('decks', (s) => { s.decks.push({ id: uid(), name: cp.name, tags: ['메타'], members, boss: '', note: `${cp.source.label} (${cp.source.date})` }); });
+            store.update('decks', (s) => { s.decks.push({ id: uid(), name: cp.name, tags: ['메타'], members, boss: '', note: cp.how || '' }); });
             toast('덱으로 저장했어요');
           } }, '덱으로 저장'))))));
     });
