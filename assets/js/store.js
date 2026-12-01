@@ -90,7 +90,7 @@ export async function loadAll() {
   }
   // 미출시 출품작(중섭 에셋에 먼저 들어온 캐릭터): 버전은 손으로 적은 버전으로, 한국어 이름이 없으면 손으로 적은 이름으로
   for (const mv of manual?.versions || []) for (const n of mv.newChars || []) {
-    const c = characters.find((x) => !x.released && (x.name.en === n.en || (n.zh && x.name.zhCN === n.zh)));
+    const c = characters.find((x) => (!x.released || x.versionEstimated) && (x.name.en === n.en || (n.zh && x.name.zhCN === n.zh)));
     if (!c) continue;
     c.version = mv.id; c.versionEstimated = true;
     if (n.ko && (!c.name.ko || c.name.ko === c.name.en)) c.name = { ...c.name, ko: n.ko };
