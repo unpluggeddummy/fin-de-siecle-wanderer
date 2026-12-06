@@ -136,7 +136,9 @@ export function render(root, { arg }) {
       return make((c) => (c.released ? (c.version || '?') : '미출시'), (a, b) => (a === '미출시' ? -1 : b === '미출시' ? 1 : vnum(b) - vnum(a)),
         (k, l) => (k === '미출시' || k === '?' ? (k === '?' ? '버전 미상' : '미출시') : [store.verLabel(k), l.some((c) => c.versionEstimated) ? h('span.est', '추정 포함') : null]));
     }
-    if (view.sort === 'portray') return make((c) => (rec(c).owned ? rec(c).portray || 0 : -1), (a, b) => b - a, (k) => (k < 0 ? '미보유' : `형상 ${ROMAN[k]}`));
+    // 형상별: 성급마다 따로 (6성 형상 Ⅴ → … → 6성 형상 0 → 5성 형상 Ⅴ …), 미보유는 맨 뒤
+    if (view.sort === 'portray') return make((c) => (rec(c).owned ? c.rarity * 10 + (rec(c).portray || 0) : -1), (a, b) => b - a,
+      (k) => (k < 0 ? '미보유' : `${Math.floor(k / 10)}성 · 형상 ${ROMAN[k % 10]}`));
     if (view.sort === 'resonance') return make((c) => (rec(c).owned ? rec(c).resonance || 1 : -1), (a, b) => b - a, (k) => (k < 0 ? '미보유' : `공명 ${k}`));
     return null;
   }
@@ -201,7 +203,7 @@ function card(c, onClick) {
   const statBits = r.owned ? [
     h('span.pill', `${ROMAN[r.insight || 0]}·${r.level || 1}`),
     h('span.pill', `공명 ${r.resonance || 1}`),
-    h('span.pill' + ((r.portray || 0) >= 5 ? '.gold' : ''), `형상 ${ROMAN[r.portray || 0]}`),
+    h('span.pill' + ((r.portray || 0) >= 5 ? '.gold' : ''), ROMAN[r.portray || 0]),
   ] : [h('span.faint', '미보유')];
   const art = h('div.art');
   return h('button.' + cls, { type: 'button', onclick: () => { hoverStop(); onClick(c); }, 'aria-pressed': view.selecting ? String(picked) : undefined,

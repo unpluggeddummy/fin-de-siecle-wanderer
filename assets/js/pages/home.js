@@ -357,7 +357,7 @@ function statsSection() {
     h('div.stat-strip.five',
       stat(owned.length, `/ ${released.length}`, '보유 출품작', '#/roster'),
       stat(six.length, null, '6성', '#/roster'),
-      stat(p5.length, null, '형상 P5', '#/roster'),
+      stat(p5.length, null, '형상 Ⅴ', '#/roster'),
       stat(psyOwned, `/ ${psy.length}`, '의지', '#/psychubes'),
       stat(skinOwned, `/ ${costumes.length}`, '스킨', '#/skins'),
     )
