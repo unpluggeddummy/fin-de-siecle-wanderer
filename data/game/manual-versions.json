@@ -343,7 +343,9 @@
   },
   {
    "id": "4.0",
-   "title": {},
+   "title": {
+    "ko": "문지기는 누구인가?"
+   },
    "periods": {},
    "newChars": [],
    "events": [],
@@ -352,7 +354,7 @@
     {
      "id": "4.0:m-lilya",
      "name": {
-      "ko": "헌츠원 릴리아 픽업",
+      "ko": "변함없는 자의 항해",
       "en": "Huntress Lilya"
      },
      "kind": "pickup",
@@ -364,54 +366,24 @@
      "source": "manual",
      "banner": "assets/img/summon/a5-4.0-m-lilya.webp",
      "bannerSrc": "asset",
-     "kr": "2026-12-17 ~ 2027-01-07 (예정)",
-     "krNote": "한섭 4.0 첫 픽업 (3.9 호숫가의 속삭임이 12-17에 끝남)"
+     "kr": "2026-12-17 ~ 2027-01-28",
+     "krNote": "순례 한정"
     },
     {
-     "id": "4.0:m-drake",
+     "id": "4.0:m-beryl",
      "name": {
-      "ko": "드레이크 픽업",
-      "en": "Drake"
+      "ko": "운명도 관객이 필요하다 (복각)",
+      "en": "On Fate's Cue (Rerun)"
      },
      "kind": "pickup",
      "six": [
-      3158
-     ],
-     "five": [],
-     "rerun": false,
-     "source": "manual",
-     "banner": "assets/img/summon/a5-4.0-m-drake.webp",
-     "bannerSrc": "asset"
-    },
-    {
-     "id": "4.0:m-glyndwr",
-     "name": {
-      "ko": "글린두르 픽업",
-      "en": "Glyndŵr"
-     },
-     "kind": "pickup",
-     "six": [
-      3163
-     ],
-     "five": [],
-     "rerun": false,
-     "source": "manual"
-    },
-    {
-     "id": "4.0:m-nautika",
-     "name": {
-      "ko": "노티카 (복각)",
-      "en": "Nautika"
-     },
-     "kind": "pickup",
-     "six": [
-      3120
+      3134
      ],
      "five": [],
      "rerun": true,
      "source": "manual",
-     "banner": "assets/img/summon/a5-2.8-themythatherfingertips.webp",
-     "bannerSrc": "rerun"
+     "kr": "2026-12-18 ~ 2027-01-07",
+     "krNote": "순례 한정"
     },
     {
      "id": "4.0:m-ripples",
@@ -424,10 +396,49 @@
      "five": [],
      "source": "manual",
      "banner": "assets/img/summon/a5-4.0-m-ripples.webp",
-     "bannerSrc": "asset"
+     "bannerSrc": "asset",
+     "kr": "2026-12-17 ~ 2027-01-28"
+    },
+    {
+     "id": "4.0:m-memory",
+     "name": {
+      "ko": "호수의 추억",
+      "en": "From the Lake's Heart"
+     },
+     "kind": "select",
+     "six": [],
+     "five": [],
+     "choices": [
+      3083,
+      3086,
+      3110,
+      3100,
+      3120
+     ],
+     "pick": 1,
+     "source": "manual",
+     "kr": "2027-01-01 ~ 2027-01-22",
+     "krNote": "한정 5명 중 1명 선택, 확정 획득 규칙 공유"
+    },
+    {
+     "id": "4.0:m-drake",
+     "name": {
+      "ko": "존재의 불씨",
+      "en": "To Be and to Burn"
+     },
+     "kind": "pickup",
+     "six": [
+      3158
+     ],
+     "five": [],
+     "rerun": false,
+     "source": "manual",
+     "banner": "assets/img/summon/a5-4.0-m-drake.webp",
+     "bannerSrc": "asset",
+     "kr": "2027-01-07 ~ 2027-01-28"
     }
    ],
-   "source": "중섭 4.0 에셋의 모집 배너 원화 기준 (5성 픽업·기간은 아직 모름)"
+   "source": "한섭 4.0 <문지기는 누구인가?> 이벤트 한눈에 보기 하편 (공식 홈페이지) 기준. 글린두르·노티카 단독 복각은 한섭 4.0에 없음."
   }
  ]
 }
