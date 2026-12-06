@@ -37,11 +37,14 @@ function parseRoute() {
 
 async function render(scrollTop = true) {
   const { name, arg } = parseRoute();
+  closeFolders();
   document.querySelectorAll('.tabs a').forEach((a) => {
     if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  syncFolders(name);
   const tab = document.querySelector(`.tabs a[data-route="${name}"]`);
-  tab && tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const tabEl = tab?.closest('.ft-group')?.querySelector('.ft-folder') || tab;
+  tabEl && tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const mod = await pages[name]();
   try { current.mod?.cleanup?.(); } catch { /* 무시 */ }
   current = { name, mod, arg };
@@ -146,7 +149,7 @@ function applyMenu() {
     if (b) b.textContent = l.en || d.en;
     if (i) i.textContent = l.ext ?? d.ext;
     if (k) k.textContent = l.ko || d.ko;
-    nav.append(a);   // 순서대로 다시 붙인다 (맨 앞의 FDS 로고는 그대로)
+    if (a.parentElement.classList.contains('ft-menu')) a.parentElement.append(a);   // 폴더 안에서 순서대로 다시 붙인다
   }
 }
 
@@ -215,7 +218,68 @@ function updateHeader() {
   if (rzTab) rzTab.hidden = !gh.hasToken(); // 공명 배치: 토큰을 연결한 기기에서만
   const dmTab = document.querySelector('[data-dmg-tab]');
   if (dmTab) dmTab.hidden = !gh.hasToken(); // 딜 비교: 토큰을 연결한 기기에서만
+  syncFolders(parseRoute().name);
 }
+
+// ── 메뉴 폴더 (Suitcase/ · Incantation/ · Archive/ · Salon/): 눌러서 열고 닫는다 (폰에서도 같게) ──
+// 머리 부분(.masthead)이 overflow: hidden 이라 펼친 목록은 열려 있는 동안만 body 로 꺼냈다가 닫을 때 폴더로 돌려놓는다
+const folderMenu = (g) => (g._menu ||= g.querySelector('.ft-menu'));
+function closeFolders(except) {
+  document.querySelectorAll('.ft-group').forEach((g) => {
+    if (g === except) return;
+    const menu = folderMenu(g);
+    g.querySelector('.ft-folder').setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+    if (menu.parentElement !== g) g.append(menu);
+  });
+}
+function openFolder(g) {
+  closeFolders(g);
+  const btn = g.querySelector('.ft-folder');
+  const menu = folderMenu(g);
+  btn.setAttribute('aria-expanded', 'true');
+  document.body.append(menu);
+  menu.hidden = false;
+  // 메뉴 줄이 가로로 넘칠 수 있어서(overflow) 목록은 화면 기준으로 띄운다. 머리 부분이 기준틀이 되어도 맞도록 실제 위치를 재서 옮긴다
+  const r = btn.getBoundingClientRect();
+  menu.style.left = '0px'; menu.style.top = '0px';
+  const o = menu.getBoundingClientRect();
+  const w = menu.offsetWidth;
+  const left = Math.max(6, Math.min(r.left, window.innerWidth - w - 6));
+  menu.style.left = `${left - o.left}px`;
+  menu.style.top = `${r.bottom - o.top}px`;
+  menu.querySelector('a[aria-current="page"]:not([hidden])')?.focus({ preventScroll: true });
+}
+/** 지금 보는 메뉴가 든 폴더에 그 이름을 띄우고, 보이는 메뉴가 없는 폴더는 숨긴다 */
+function syncFolders(name) {
+  document.querySelectorAll('.ft-group').forEach((g) => {
+    const links = [...folderMenu(g).querySelectorAll('a[data-route]')];
+    g.hidden = !links.some((a) => !a.hidden);
+    const shown = links.filter((a) => !a.hidden);
+    links.forEach((a) => a.classList.toggle('ft-last', a === shown[shown.length - 1]));
+    const cur = links.find((a) => a.dataset.route === name);
+    const btn = g.querySelector('.ft-folder');
+    btn.classList.toggle('on', !!cur);
+    btn.querySelector('.ft-cur').textContent = cur ? cur.querySelector('b')?.textContent || '' : '';
+    btn.querySelector('.ft-ko').textContent = cur ? cur.querySelector('.ft-ko')?.textContent || '' : btn.dataset.ko;
+  });
+}
+document.querySelectorAll('.ft-group').forEach((g) => {
+  g.querySelector('.ft-folder').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (g.querySelector('.ft-folder').getAttribute('aria-expanded') === 'true') closeFolders(); else openFolder(g);
+  });
+  folderMenu(g).addEventListener('click', (e) => { if (e.target.closest('a')) closeFolders(); });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.ft-group, .ft-menu')) closeFolders(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = document.querySelector('.ft-folder[aria-expanded="true"]');
+  if (open) { closeFolders(); open.focus(); }
+});
+window.addEventListener('resize', () => closeFolders());
+window.addEventListener('scroll', () => closeFolders(), { passive: true });
+document.querySelector('.ftabs')?.addEventListener('scroll', () => closeFolders(), { passive: true });
 
 window.addEventListener('beforeunload', (e) => {
   if (store.hasChanges()) { e.preventDefault(); e.returnValue = ''; }

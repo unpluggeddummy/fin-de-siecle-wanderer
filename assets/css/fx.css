@@ -361,3 +361,39 @@ body.editing .hero-tag, body.editing .hero-side, body.editing .hero-chip, body.e
 /* 점수판 그래프: 기둥 길이는 그대로 두고, 위에 30px 여유를 더해 최고 기록 점수 표시가 잘리지 않게 */
 .sb2-chart { height: 280px; }
 .sb2-col { padding-top: 30px; }
+
+/* 메뉴 폴더 (Suitcase/ · Incantation/ · Archive/ · Salon/) — 폴더 이름 + 눌러서 펼치는 파일 목록 */
+.ft-group { display: flex; align-items: stretch; flex-shrink: 0; }
+.ft-group[hidden] { display: none; }
+.ft-folder { font: inherit; font-family: var(--pmono); font-size: 11.5px; letter-spacing: 0; padding: 0 14px; display: flex; align-items: center; color: var(--paper-faint);
+  background: transparent; border: 0; border-right: 1px solid var(--line); border-radius: 0; white-space: nowrap; cursor: pointer; position: relative; }
+.ft-folder b { font-weight: 400; color: inherit; }
+.ft-folder i { font-style: normal; opacity: .7; }
+.ft-folder .ft-cur { color: var(--brass-bright); }
+.ft-folder .ft-cur:empty { display: none; }
+.ft-folder .ft-ko { font-family: var(--sans); font-size: 10.5px; margin-left: 7px; opacity: .55; }
+.ft-folder .ft-caret { margin-left: 6px; font-size: 9px; opacity: .6; transition: transform .15s; }
+.ft-folder:hover, .ft-folder[aria-expanded="true"] { color: var(--paper); background: rgba(201,163,92,.05); }
+.ft-folder[aria-expanded="true"] .ft-caret { transform: rotate(180deg); }
+.ft-folder.on { color: var(--brass-bright); background: rgba(201,163,92,.07); }
+.ft-folder.on i { color: var(--brass); opacity: 1; }
+.ft-folder.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brass); box-shadow: 0 0 12px var(--brass); }
+.ft-folder:focus-visible { outline: 1px solid var(--brass); outline-offset: -3px; }
+.ft-menu { position: fixed; z-index: 60; min-width: 230px; max-width: calc(100vw - 12px); background: var(--ink-2); border: 1px solid var(--line-strong); border-top-color: var(--brass-dim);
+  display: flex; flex-direction: column; padding: 4px 0; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+.ft-menu[hidden], .ft-menu a[hidden] { display: none; }
+.ft-menu a { font-family: var(--pmono); font-size: 11.5px; height: 32px; padding: 0 14px; display: flex; align-items: center; gap: 0;
+  color: var(--paper-faint); text-decoration: none; white-space: nowrap; position: relative; }
+.ft-menu a b { font-weight: 400; color: inherit; }
+.ft-menu a b::before { content: "├ "; color: var(--line-strong); }
+.ft-menu a.ft-last b::before { content: "└ "; }
+.ft-menu a i { font-style: normal; opacity: .7; }
+.ft-menu a .ft-ko { font-family: var(--sans); font-size: 10.5px; opacity: .7; margin-left: auto; padding-left: 18px; }
+.ft-menu a:hover, .ft-menu a:focus-visible { color: var(--paper); background: rgba(201,163,92,.06); outline: none; }
+.ft-menu a[aria-current="page"] { color: var(--brass-bright); background: rgba(201,163,92,.09); }
+.ft-menu a[aria-current="page"] i { color: var(--brass); opacity: 1; }
+.ft-menu a[aria-current="page"]::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--brass); box-shadow: 0 0 10px var(--brass); }
+@media (max-width: 760px) {
+  .ft-folder .ft-ko { display: none; }
+  .ft-folder { padding: 0 11px; }
+}
