@@ -16,6 +16,26 @@ import re
 
 EN_KO = {"Drake": "드레이크", "Hedone": "헤도네", "Huntsworn Lilya": "헌츠원 릴리아", "Narcissus": "나르키소스",
          "<호숫가의 여인>": "호숫가의 여인", "Glyndŵr": "글린두르"}
+# 시뮬레이터 이름 → 한섭 공식 이름 (시뮬레이터가 아직 옛 이름을 쓰는 출품작). 사이트에는 공식 이름을 쓴다
+OFFICIAL_KO = {"헌츠원 릴리아": "사냥 서약의 마녀 릴리아"}
+SIM_KO = {v: k for k, v in OFFICIAL_KO.items()}
+
+
+def official(t):
+    """시뮬레이터 이름이 들어간 글(출품작·스킨 이름)을 공식 이름으로"""
+    for a, b in OFFICIAL_KO.items():
+        if t and a in t and b not in t:
+            t = t.replace(a, b)
+    return t
+
+
+def sim_side(t):
+    """공식 이름을 시뮬레이터 이름으로 되돌린다 (매칭용)"""
+    for b, a in SIM_KO.items():
+        if t and b in t:
+            t = t.replace(b, a)
+    return t
+
 # 게임 데이터 이름 ↔ 시뮬레이터 이름이 다른 스킨 (출품작, 게임 데이터 스킨 이름) → 시뮬레이터 스킨 이름
 SKIN_ALIAS = {("헌츠원 릴리아", "虹色冠冕"): "무지갯빛 왕관", ("찰리", "찰리"): "거울 속 인터루드",
               # 3.9 한섭 이름이 게임 데이터(글로벌) 이름과 다른 의상
@@ -44,7 +64,8 @@ def main():
     skins = json.load(open(sp, encoding="utf-8"))
 
     def ko(c):
-        return EN_KO.get(c["name"]["ko"], c["name"]["ko"])
+        n = SIM_KO.get(c["name"]["ko"], c["name"]["ko"])
+        return EN_KO.get(n, n)
 
     by_name = {ko(c): c for c in chars}
     sim_chars = {x["name"]: x for x in sim.get("characters", [])}
@@ -52,8 +73,8 @@ def main():
         c = by_name.get(name)
         if not c:
             continue
-        if c["name"]["ko"] != name:
-            c["name"]["ko"] = name
+        if c["name"]["ko"] != official(name):
+            c["name"]["ko"] = official(name)
             c["nameChecked"] = True
         c["version"] = x.get("version") or c.get("version")
         c["versionEstimated"] = False
@@ -65,7 +86,7 @@ def main():
         c = next((c for c in chars if c["id"] == s["char"]), None)
         if not c:
             continue
-        nm = SKIN_ALIAS.get((ko(c), s["name"]), s["name"])
+        nm = SKIN_ALIAS.get((ko(c), sim_side(s["name"])), sim_side(s["name"]))
         idx[(ko(c), norm(nm))] = s
     added = 0
     for x in sim.get("skins", []):
@@ -76,7 +97,7 @@ def main():
             c = by_name.get(x["character"])
             if not c:
                 continue
-            s = {"id": 9000000 + int(x["id"]), "char": c["id"], "type": "shop", "name": x["name"], "nameEn": "",
+            s = {"id": 9000000 + int(x["id"]), "char": c["id"], "type": "shop", "name": official(x["name"]), "nameEn": "",
                  "rare": 0, "gain": None, "portrait": None, "art": None, "noImage": True,
                  "series": "", "seriesGroup": "", "order": None}
             skins.append(s)
@@ -87,9 +108,9 @@ def main():
         s["source"] = x.get("source")
         s["tarot"] = x.get("tarot")
         s["simId"] = x.get("id")
-        if s["name"] != x["name"]:
+        if sim_side(s["name"]) != x["name"]:
             s["nameGame"] = s["name"]
-            s["name"] = x["name"]
+        s["name"] = official(x["name"])
         if x.get("tarot") is not None:
             s["cat"] = "tarot"
         elif x.get("source") == "콜라보 판매" or s.get("cat") == "collab":
@@ -101,6 +122,8 @@ def main():
     for s in skins:  # 시뮬레이터에 없는 나머지 스킨의 숫자 등급은 비운다
         if isinstance(s.get("grade"), int):
             s["grade"] = None
+    for s in skins:  # 기본·통찰 스킨처럼 출품작 이름을 그대로 쓰는 스킨도 공식 이름으로
+        s["name"] = official(s["name"])
     for f, d in ((cp, chars), (sp, skins)):
         with open(f, "w", encoding="utf-8") as fh:
             json.dump(d, fh, ensure_ascii=False, indent=1)

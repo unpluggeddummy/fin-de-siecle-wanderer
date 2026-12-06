@@ -16,6 +16,8 @@ import json
 import os
 import re
 
+from apply_simulator import official  # 시뮬레이터 옛 이름 → 한섭 공식 이름
+
 URL = "https://www.reverse1999-simulator.com/ko/future_insight"
 D = r"(\d{4}-\d{2}-\d{2})"
 
@@ -106,7 +108,7 @@ def main():
         v = by.get(x["v"])
         if not v or (vnum(x["v"]) or 0) > cur:
             continue
-        key = re.sub(r"\s", "", x["name"])
+        key = re.sub(r"\s", "", official(x["name"]))
         for s in v.get("summons", []):
             if s.get("kind", "pickup") in ("pickup", "collab") and not s.get("rerun") and s.get("six") \
                     and re.sub(r"\s", "", name_of.get(s["six"][0]) or "") == key:
