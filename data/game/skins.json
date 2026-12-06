@@ -7704,9 +7704,8 @@
   "series": "",
   "seriesGroup": "",
   "grade": null,
-  "version": "4.0",
-  "order": null,
-  "source": "2통찰 달성"
+  "version": "3.7",
+  "order": null
  },
  {
   "id": 315503,
@@ -7725,9 +7724,9 @@
   "version": "4.0",
   "order": null,
   "source": "판매",
-  "gradeName": "Unique",
   "tarot": 7,
-  "simId": 1130
+  "simId": 1130,
+  "nameGame": "虹色冠冕"
  },
  {
   "id": 316301,

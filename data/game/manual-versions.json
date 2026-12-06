@@ -386,7 +386,9 @@
      "rerun": true,
      "source": "manual",
      "kr": "2026-12-18 ~ 2027-01-07",
-     "krNote": "순례 한정"
+     "krNote": "순례 한정",
+     "banner": "assets/img/summon/a5-3.2-onfatescue.webp",
+     "bannerSrc": "rerun"
     },
     {
      "id": "4.0:m-ripples",

@@ -5024,5 +5024,19 @@
 "max_w": 1600,
 "max_h": null,
 "quality": 90
+},
+{
+"url": "https://static.wikia.nocookie.net/reverse1999/images/2/22/Of_Mortals_and_Immortality_Banner.png",
+"dst": "assets/img/story/char-of-mortals-and-immortality.webp",
+"max_w": 1600,
+"max_h": null,
+"quality": 90
+},
+{
+"url": "https://static.wikia.nocookie.net/reverse1999/images/7/75/Of_All_Ripples%2C_the_Quietest_Banner.png",
+"dst": "assets/img/story/char-of-all-ripples-the-quietest.webp",
+"max_w": 1600,
+"max_h": null,
+"quality": 90
 }
 ]

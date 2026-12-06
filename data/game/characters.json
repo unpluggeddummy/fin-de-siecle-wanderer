@@ -2483,6 +2483,66 @@
   "role": "방어"
  },
  {
+  "id": 3155,
+  "name": {
+   "ko": "사냥 서약의 마녀 릴리아",
+   "en": "Huntsworn Lilya",
+   "ja": "",
+   "zhCN": "狩勋女巫红弩箭",
+   "zhTW": "狩勛女巫紅弩箭"
+  },
+  "rarity": 6,
+  "afflatus": "star",
+  "dmg": "unknown",
+  "released": true,
+  "euphoria": 0,
+  "defaultSkin": 315501,
+  "insightSkin": 315502,
+  "skins": [
+   315501,
+   315502,
+   315503
+  ],
+  "kb": "Huntsworn Lilya",
+  "nameChecked": true,
+  "tunings": [
+   {
+    "id": 0,
+    "name": "평화",
+    "icon": "assets/img/tuning/Cross_0.webp"
+   },
+   {
+    "id": 5,
+    "name": "이해",
+    "icon": "assets/img/tuning/Cross_5.webp"
+   },
+   {
+    "id": 4,
+    "name": "정성",
+    "icon": "assets/img/tuning/Cross_4.webp"
+   },
+   {
+    "id": 14,
+    "name": "불시의 의아함",
+    "icon": "assets/img/tuning/Cross_14.webp"
+   },
+   {
+    "id": 2,
+    "name": "희망",
+    "icon": "assets/img/tuning/Cross_2.webp"
+   },
+   {
+    "id": 6,
+    "name": "순식간의 광증",
+    "icon": "assets/img/tuning/Cross_6.webp"
+   }
+  ],
+  "euphorias": [],
+  "version": "4.0",
+  "versionEstimated": false,
+  "role": "공격"
+ },
+ {
   "id": 3032,
   "name": {
    "ko": "센츄리온",
@@ -4720,66 +4780,6 @@
   "version": "1.1",
   "versionEstimated": false,
   "role": "밸런스"
- },
- {
-  "id": 3155,
-  "name": {
-   "ko": "사냥 서약의 마녀 릴리아",
-   "en": "Huntsworn Lilya",
-   "ja": "",
-   "zhCN": "狩勋女巫红弩箭",
-   "zhTW": "狩勛女巫紅弩箭"
-  },
-  "rarity": 6,
-  "afflatus": "star",
-  "dmg": "unknown",
-  "released": true,
-  "euphoria": 0,
-  "defaultSkin": 315501,
-  "insightSkin": 315502,
-  "skins": [
-   315501,
-   315502,
-   315503
-  ],
-  "kb": "Huntsworn Lilya",
-  "nameChecked": true,
-  "tunings": [
-   {
-    "id": 0,
-    "name": "평화",
-    "icon": "assets/img/tuning/Cross_0.webp"
-   },
-   {
-    "id": 5,
-    "name": "이해",
-    "icon": "assets/img/tuning/Cross_5.webp"
-   },
-   {
-    "id": 4,
-    "name": "정성",
-    "icon": "assets/img/tuning/Cross_4.webp"
-   },
-   {
-    "id": 14,
-    "name": "불시의 의아함",
-    "icon": "assets/img/tuning/Cross_14.webp"
-   },
-   {
-    "id": 2,
-    "name": "희망",
-    "icon": "assets/img/tuning/Cross_2.webp"
-   },
-   {
-    "id": 6,
-    "name": "순식간의 광증",
-    "icon": "assets/img/tuning/Cross_6.webp"
-   }
-  ],
-  "euphorias": [],
-  "version": "4.0",
-  "versionEstimated": false,
-  "role": "공격"
  },
  {
   "id": 3156,
