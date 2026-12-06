@@ -1302,7 +1302,7 @@
    "level": 60,
    "insight": 3,
    "resonance": 10,
-   "portray": 1,
+   "portray": 2,
    "euphoria": 1,
    "euphorias": [
     1
@@ -2342,7 +2342,7 @@
    "level": 60,
    "insight": 3,
    "resonance": 13,
-   "portray": 3,
+   "portray": 5,
    "euphoria": 0,
    "euphorias": [],
    "euphoriaLevel": 0,
