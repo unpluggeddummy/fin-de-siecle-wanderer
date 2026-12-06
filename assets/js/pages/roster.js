@@ -136,7 +136,7 @@ export function render(root, { arg }) {
       return make((c) => (c.released ? (c.version || '?') : '미출시'), (a, b) => (a === '미출시' ? -1 : b === '미출시' ? 1 : vnum(b) - vnum(a)),
         (k, l) => (k === '미출시' || k === '?' ? (k === '?' ? '버전 미상' : '미출시') : [store.verLabel(k), l.some((c) => c.versionEstimated) ? h('span.est', '추정 포함') : null]));
     }
-    if (view.sort === 'portray') return make((c) => (rec(c).owned ? rec(c).portray || 0 : -1), (a, b) => b - a, (k) => (k < 0 ? '미보유' : `형상 P${k}`));
+    if (view.sort === 'portray') return make((c) => (rec(c).owned ? rec(c).portray || 0 : -1), (a, b) => b - a, (k) => (k < 0 ? '미보유' : `형상 ${ROMAN[k]}`));
     if (view.sort === 'resonance') return make((c) => (rec(c).owned ? rec(c).resonance || 1 : -1), (a, b) => b - a, (k) => (k < 0 ? '미보유' : `공명 ${k}`));
     return null;
   }
@@ -201,7 +201,7 @@ function card(c, onClick) {
   const statBits = r.owned ? [
     h('span.pill', `${ROMAN[r.insight || 0]}·${r.level || 1}`),
     h('span.pill', `공명 ${r.resonance || 1}`),
-    h('span.pill' + ((r.portray || 0) >= 5 ? '.gold' : ''), `P${r.portray || 0}`),
+    h('span.pill' + ((r.portray || 0) >= 5 ? '.gold' : ''), `형상 ${ROMAN[r.portray || 0]}`),
   ] : [h('span.faint', '미보유')];
   const art = h('div.art');
   return h('button.' + cls, { type: 'button', onclick: () => { hoverStop(); onClick(c); }, 'aria-pressed': view.selecting ? String(picked) : undefined,
@@ -364,7 +364,7 @@ export function openChar(c) {
           Array.from({ length: maxRes }, (_, i) => i + 1).map((v) => h('option', { value: v, selected: (r.resonance || 1) === v }, `공명 ${v}`)))),
       ),
       h('div.form-row', h('div.lbl', h('span', '형상')),
-        stepper([0, 1, 2, 3, 4, 5], r.portray || 0, (v) => upd((x) => { x.portray = v; }), (v) => `P${v}`, { aria: '형상' })),
+        stepper([0, 1, 2, 3, 4, 5], r.portray || 0, (v) => upd((x) => { x.portray = v; }), (v) => `형상 ${ROMAN[v]}`, { aria: '형상' })),
       c.tunings?.length ? h('div.form-row', h('div.lbl', h('span', '공명변조'), h('span.faint', '눌러서 해금 · ★ 대표')),
         iconPicker({
           items: c.tunings.filter((t) => t.id !== 0),
@@ -469,7 +469,7 @@ function readOnly(c, r) {
   const rows = [
     ['통찰 · 레벨', `통찰 ${ROMAN[r.insight || 0]} · ${r.level || 1}레벨`],
     ['공명', `${r.resonance || 1}`],
-    ['형상', `P${r.portray || 0}`],
+    ['형상', ROMAN[r.portray || 0]],
     tuns.length ? ['공명변조', iconRow(tuns, (t) => t.id === r.tuning, (t) => t.name)] : null,
     eus.length ? ['광상', iconRow(eus, (e) => e.id === r.euphoria, (e) => `광상 ${ROMAN[e.id]}${e.id === r.euphoria && r.euphoriaLevel ? ` ${r.euphoriaLevel}단계` : ''}`)] : null,
     ['의지', ps.length ? h('span.icon-row', ps.map((p) => h('span.ir.main', img(p.icon, ''), h('span', p.name.ko)))) : '없음'],
@@ -494,7 +494,7 @@ function bulkEdit() {
       field('통찰', sel('insight', [['0', '통찰 0'], ['1', '통찰 Ⅰ'], ['2', '통찰 Ⅱ'], ['3', '통찰 Ⅲ'], ['max', '각자 최대']])),
       field('레벨', sel('level', [['1', '1'], ['max', '현재 통찰의 최대 레벨'], ...[10, 20, 30, 40, 50, 60].map((v) => [String(v), `${v}`])])),
       field('공명', sel('resonance', [...Array.from({ length: 15 }, (_, i) => [String(i + 1), `공명 ${i + 1}`]), ['max', '각자 최대']])),
-      field('형상', sel('portray', [0, 1, 2, 3, 4, 5].map((v) => [String(v), `P${v}`]))),
+      field('형상', sel('portray', [0, 1, 2, 3, 4, 5].map((v) => [String(v), `형상 ${ROMAN[v]}`]))),
     ),
     h('div', { style: { marginTop: '14px' } }, h('div.faces', ids.slice(0, 40).map((id) => h('span.face', { title: store.charName(store.charById(id)) }, img(store.charPortrait(store.charById(id)), ''))))),
   ];

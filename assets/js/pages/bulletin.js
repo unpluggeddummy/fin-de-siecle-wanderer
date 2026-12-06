@@ -2,7 +2,7 @@
 import { h, img, fmt, drawer, field, toast, uid } from '../ui.js';
 import * as store from '../store.js';
 import { rerender } from '../app.js';
-import { teamView, teamEditor } from '../components.js';
+import { teamView, teamEditor, ROMAN } from '../components.js';
 import * as fx from '../fx.js';
 
 const GRADES = ['', 'SSS+', 'SSS', 'SS', 'S', 'A', 'B', 'C'];
@@ -80,7 +80,7 @@ function snap(m) {
 function growthLine(members) {
   const xs = (members || []).filter((m) => m?.char && m.at);
   if (!xs.length) return null;
-  return h('div.boss-growth', xs.map((m) => h('span', `${store.charName(store.charById(m.char))} `, h('b', `P${m.at.p}`), m.at.e ? h('em', ' 광상') : null)));
+  return h('div.boss-growth', xs.map((m) => h('span', `${store.charName(store.charById(m.char))} `, h('b', `형상 ${ROMAN[m.at.p]}`), m.at.e ? h('em', ' 광상') : null)));
 }
 
 export function render(root) {

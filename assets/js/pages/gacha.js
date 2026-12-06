@@ -153,7 +153,7 @@ function editWish(i) {
   const body = [h('div.fields',
     field('출품작', charSelect(cur.char, (v) => { cur.char = v; }, { ownedFirst: false }), 'wide'),
     field('예상 시기', h('input', { type: 'text', value: cur.when, placeholder: '예: 4.0 후반', oninput: (e) => { cur.when = e.target.value; } })),
-    field('목표', h('input', { type: 'text', value: cur.goal, placeholder: '예: 명함, P2', oninput: (e) => { cur.goal = e.target.value; } })),
+    field('목표', h('input', { type: 'text', value: cur.goal, placeholder: '예: 명함, 형상 Ⅱ', oninput: (e) => { cur.goal = e.target.value; } })),
     field('메모', h('textarea', { rows: 2, oninput: (e) => { cur.note = e.target.value; } }, cur.note), 'wide'))];
   const save = () => {
     if (!cur.char) { toast('출품작을 골라 주세요.', 'err'); return; }

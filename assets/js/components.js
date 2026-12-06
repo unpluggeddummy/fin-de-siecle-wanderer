@@ -213,9 +213,9 @@ export function skillBlock(c) {
       s.insight.length ? h('div.sk-sec', h('h4', '통찰 패시브', owned ? h('small', ` 지금 통찰 ${ROM[rec.insight || 0] || 0}`) : null),
         h('ol.sk-steps', s.insight.map((p) => h('li', { class: owned && (rec.insight || 0) >= p.lv ? 'on' : '' },
           h('span.sk-step', p.lv ? `통찰 ${ROM[p.lv]}` : '기본'), h('div', h('b', p.name), text(p.desc)))))) : null,
-      s.portray.length ? h('div.sk-sec', h('h4', '형상 (중복 획득 강화)', owned ? h('small', ` 지금 P${rec.portray || 0}`) : null),
+      s.portray.length ? h('div.sk-sec', h('h4', '형상 (중복 획득 강화)', owned ? h('small', ` 지금 형상 ${ROMAN[rec.portray || 0]}`) : null),
         h('ol.sk-steps', s.portray.map((p) => h('li', { class: owned && (rec.portray || 0) >= p.lv ? 'on' : '' },
-          h('span.sk-step', `P${p.lv}`), text(p.desc))))) : null,
+          h('span.sk-step', `형상 ${ROMAN[p.lv]}`), text(p.desc))))) : null,
       s.euphoria.length ? h('div.sk-sec', h('h4', '광상'),
         s.euphoria.map((e) => {
           const eu = (c.euphorias || []).find((x) => x.id === e.id);
