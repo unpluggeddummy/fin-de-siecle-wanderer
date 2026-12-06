@@ -5,6 +5,7 @@ import { rerender } from '../app.js';
 import { stars, afClass, afImg, ROMAN, profileBlock, skillBlock } from '../components.js';
 import * as live2d from '../live2d.js';
 import { importRosterJSON } from '../importer.js';
+import { savePortrayCard } from '../portray-card.js';
 
 const AF_ORDER = ['star', 'mineral', 'beast', 'plant', 'spirit', 'intellect'];
 const view = {
@@ -34,6 +35,14 @@ export function render(root, { arg }) {
     h('button.btn.edit-only', { type: 'button', 'aria-pressed': String(view.selecting), onclick: () => { view.selecting = !view.selecting; view.picked.clear(); rerender(); } },
       view.selecting ? '선택 끝내기' : '여러 개 선택'),
     h('button.btn.edit-only', { type: 'button', onclick: doImport }, '시뮬레이터 JSON 가져오기'),
+    h('button.btn', { type: 'button', title: '6성을 형상별로 묶은 이미지(PNG)를 내려받아요', onclick: async (e) => {
+      const btn = e.currentTarget;
+      if (btn.disabled) return;
+      btn.disabled = true; const t = btn.textContent; btn.textContent = '그리는 중…';
+      try { await savePortrayCard(); toast('6성 형상 현황 이미지를 저장했어요'); }
+      catch (err) { console.error(err); toast('이미지를 만들지 못했어요'); }
+      finally { btn.disabled = false; btn.textContent = t; }
+    } }, '이미지로 저장'),
   );
 
   const chipsRow = h('div.toolbar');
