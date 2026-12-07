@@ -135,7 +135,7 @@ function detail(root, st, list) {
         h('h1', storyTitle(st)),
         st.name.ko !== st.name.en ? h('p.en-title', st.name.en) : null,
         h('div.story-hero-row',
-          c ? h('a.fav-chip', { href: `#/roster/${c.id}` }, h('span.face', img(store.charPortrait(c), '')), store.charName(c)) : (st.charEn ? h('span.tag', st.charEn) : null),
+          c ? h('a.fav-chip', { href: `#/roster/${c.id}` }, h('span.face', img(store.storyFace(c), '')), store.charName(c)) : (st.charEn ? h('span.tag', st.charEn) : null),
           h('div.rate', { role: editing ? 'radiogroup' : null, 'aria-label': '별점' },
             [1, 2, 3, 4, 5].map((k) => editing
               ? h('button', { type: 'button', 'aria-label': `${k}점`, 'aria-pressed': String(k <= r), onclick: () => save((u) => { (u.ratings ||= {})[st.id] = r === k ? 0 : k; if (!u.ratings[st.id]) delete u.ratings[st.id]; }) }, k <= r ? '★' : '☆')

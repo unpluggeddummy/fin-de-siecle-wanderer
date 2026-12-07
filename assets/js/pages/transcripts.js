@@ -431,7 +431,7 @@ function speakerIcon(name) {
   if (!ICONS) {
     ICONS = new Map();
     for (const c of store.state.game.characters || []) {
-      const src = c.name?.ko && store.charPortrait?.(c);
+      const src = c.name?.ko && store.storyFace(c);
       if (src) ICONS.set(c.name.ko, src);
     }
     for (const n of store.state.game.npcs || []) {

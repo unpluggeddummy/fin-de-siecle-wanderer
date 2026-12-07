@@ -355,6 +355,13 @@ export function charPortrait(c, skinId) {
   return (skinById(sid) || skinById(c.defaultSkin))?.portrait || null;
 }
 
+/** 스토리용 얼굴: 내가 고른 스킨과 상관없이 기본 통찰 2 그림 (없으면 기본 그림) */
+export function storyFace(c) {
+  if (!c) return null;
+  if (c.npc) return c.portrait;
+  return charPortrait(c, c.insightSkin || c.defaultSkin);
+}
+
 export function maxLevel(rarity, insight) {
   const lv = state.game.materials.levels;
   if (!lv) return 60;
