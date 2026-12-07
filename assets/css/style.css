@@ -1621,3 +1621,12 @@ a.st-story:hover, a.st-story:focus-visible { border-color: var(--brass); box-sha
 .dm-tbl th:first-child { text-align: left; color: var(--paper-dim); }
 .dm-tbl td { font-family: var(--mono); }
 .dm-marg tr.dm-top1 th, .dm-marg tr.dm-top1 td { color: var(--gold); }
+
+/* 출품작: 이미지로 저장 고르기 · 고정 묶음 */
+.save-opts { display: grid; gap: 10px; }
+.save-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px 16px; background: transparent; border: 1px solid var(--line-strong); color: var(--paper); cursor: pointer; font: inherit; }
+.save-opt b { font-size: 15px; }
+.save-opt span { font-size: 12.5px; color: var(--paper-faint); }
+.save-opt:hover:not(:disabled) { border-color: var(--brass); background: rgba(201,163,92,.06); }
+.save-opt:disabled { opacity: .6; cursor: default; }
+.pinned-group h2 { color: var(--brass-bright); }

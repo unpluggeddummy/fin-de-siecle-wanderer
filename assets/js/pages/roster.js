@@ -35,14 +35,7 @@ export function render(root, { arg }) {
     h('button.btn.edit-only', { type: 'button', 'aria-pressed': String(view.selecting), onclick: () => { view.selecting = !view.selecting; view.picked.clear(); rerender(); } },
       view.selecting ? '선택 끝내기' : '여러 개 선택'),
     h('button.btn.edit-only', { type: 'button', onclick: doImport }, '시뮬레이터 JSON 가져오기'),
-    h('button.btn', { type: 'button', title: '6성을 형상별로 묶은 이미지(PNG)를 내려받아요', onclick: async (e) => {
-      const btn = e.currentTarget;
-      if (btn.disabled) return;
-      btn.disabled = true; const t = btn.textContent; btn.textContent = '그리는 중…';
-      try { await savePortrayCard(); toast('6성 형상 현황 이미지를 저장했어요'); }
-      catch (err) { console.error(err); toast('이미지를 만들지 못했어요'); }
-      finally { btn.disabled = false; btn.textContent = t; }
-    } }, '이미지로 저장'),
+    h('button.btn', { type: 'button', title: '6성을 형상별로 묶은 이미지(PNG)를 내려받아요', onclick: saveImageDialog }, '이미지로 저장'),
   );
 
   const chipsRow = h('div.toolbar');
@@ -118,15 +111,21 @@ export function render(root, { arg }) {
     const onCard = (c) => {
       if (view.selecting) { toggle(view.picked, c.id); draw(); } else openChar(c);
     };
+    // ★ 고정: 상세 창에서 고정한 출품작을 어떤 정렬이든 맨 위에 (지금 거른 조건은 따른다)
+    const pinIds = store.state.user.roster.pinned || [];
+    const pinList = pinIds.map((id) => list.find((c) => c.id === id)).filter(Boolean);
+    const pinSec = pinList.length ? h('section.roster-group.pinned-group',
+      h('h2', '★ 고정', h('small', `${pinList.length}`)),
+      h('div.card-grid', pinList.map((c) => card(c, onCard)))) : null;
     const groups = grouped(list);
     if (groups) {
-      fill(grid, groups.map(([label, l, sub]) => h('section.roster-group',
+      fill(grid, pinSec, groups.map(([label, l, sub]) => h('section.roster-group',
         h('h2', label, h('small', sub ?? `${l.filter((c) => chars[c.id]?.owned).length} / ${l.length} 보유`),
           view.selecting ? h('button.btn.small.ghost', { type: 'button', style: { marginLeft: 'auto' }, onclick: () => { l.forEach((c) => view.picked.add(c.id)); draw(); } }, '이 묶음 모두 선택') : null),
         h('div.card-grid', l.map((c) => card(c, onCard))),
       )));
     } else {
-      fill(grid, h('div.card-grid', list.map((c) => card(c, onCard))));
+      fill(grid, pinSec, h('div.card-grid', list.map((c) => card(c, onCard))));
     }
   }
 
@@ -306,6 +305,29 @@ function sideStage(c) {
 /** 보유한 광상 번호 목록 (예전 기록 호환) */
 function euphList(r) { return r.euphorias || (r.euphoria ? [r.euphoria] : []); }
 
+/** 6성 형상 현황 이미지: 한 장으로 / 나눠서(최대 4장) 중에 고른다 */
+function saveImageDialog() {
+  const go = async (split, btn) => {
+    if (btn.disabled) return;
+    d.panel.querySelectorAll('.save-opt').forEach((b) => { b.disabled = true; });
+    const label = btn.querySelector('b'); const t = label.textContent; label.textContent = '그리는 중…';
+    try {
+      const n = await savePortrayCard({ split });
+      toast(n > 1 ? `6성 형상 현황 이미지 ${n}장을 저장했어요` : '6성 형상 현황 이미지를 저장했어요');
+      d.close();
+    } catch (err) { console.error(err); toast('이미지를 만들지 못했어요'); label.textContent = t; d.panel.querySelectorAll('.save-opt').forEach((b) => { b.disabled = false; }); }
+  };
+  const opt = (split, title, desc) => {
+    const b = h('button.save-opt', { type: 'button', onclick: () => go(split, b) }, h('b', title), h('span', desc));
+    return b;
+  };
+  const body = [h('div.save-opts',
+    opt(true, '나눠서 저장', '형상 묶음별로 최대 4장. 트위터에 한 번에 올리기 좋고 글자가 잘 보여요.'),
+    opt(false, '한 장으로 저장', '전체를 세로로 긴 한 장에. 보관용으로 좋아요.'),
+  )];
+  const d = drawer({ title: '이미지로 저장', body, foot: [h('button.btn', { type: 'button', onclick: () => d.close() }, '닫기')] });
+}
+
 export function openChar(c) {
   const editing = store.state.editing;
   const rec = store.charRecord(c.id) || {};
@@ -417,6 +439,21 @@ export function openChar(c) {
       profileBlock(c),
       skillBlock(c),
     ];
+  }
+  if (editing) {
+    const isPinned = () => (store.state.user.roster.pinned || []).includes(c.id);
+    const pinBtn = h('button.btn', { type: 'button', style: { marginRight: 'auto' }, 'aria-pressed': String(isPinned()), title: '출품작 화면 맨 위에 고정',
+      onclick: () => {
+        store.update('roster', (x) => {
+          const list = (x.pinned || []).filter((id) => id !== c.id);
+          if (!isPinned()) list.push(c.id);
+          x.pinned = list;
+        }, { silent: true });
+        pinBtn.setAttribute('aria-pressed', String(isPinned()));
+        pinBtn.textContent = isPinned() ? '★ 고정됨' : '☆ 맨 위에 고정';
+        toast(isPinned() ? '출품작 화면 맨 위에 고정했어요' : '고정을 풀었어요');
+      } }, isPinned() ? '★ 고정됨' : '☆ 맨 위에 고정');
+    foot.push(pinBtn);
   }
   foot.push(h('button.btn.primary', { type: 'button', onclick: () => d.close() }, editing ? '완료' : '닫기'));
   const d = drawer({ title: store.charName(c), body, foot, wide: true, onClose: () => { side.close(); rerender(); } });

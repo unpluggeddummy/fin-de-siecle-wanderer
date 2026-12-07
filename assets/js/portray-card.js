@@ -85,8 +85,30 @@ function groupsNow() {
   return { six, owned, groups };
 }
 
-async function render() {
-  const { six, owned, groups } = groupsNow();
+/** 형상 묶음을 순서대로 k 장에 나눈다 — 장마다 길이가 고르게 (머리 한 줄 포함 줄 수의 제곱합이 가장 작게, 묶음은 쪼개지 않음) */
+function splitPages(groups, k) {
+  const rows = groups.map((g) => Math.ceil(g.items.length / COLS));
+  const n = rows.length; k = Math.min(k, n);
+  const pre = [0]; rows.forEach((r) => pre.push(pre[pre.length - 1] + r));
+  const best = Array.from({ length: k + 1 }, () => Array(n + 1).fill(Infinity));
+  const cut = Array.from({ length: k + 1 }, () => Array(n + 1).fill(0));
+  best[0][0] = 0;
+  for (let j = 1; j <= k; j++) {
+    for (let i = 1; i <= n; i++) {
+      for (let m = j - 1; m < i; m++) {
+        const v = best[j - 1][m] + (pre[i] - pre[m] + 1) ** 2;
+        if (v < best[j][i]) { best[j][i] = v; cut[j][i] = m; }
+      }
+    }
+  }
+  const pages = [];
+  for (let j = k, i = n; j > 0; j--) { const m = cut[j][i]; pages.unshift(groups.slice(m, i)); i = m; }
+  return pages;
+}
+
+async function render({ groups: only, page, pages } = {}) {
+  const { six, owned, groups: allGroups } = groupsNow();
+  const groups = only || allGroups;
   const SCALE = 2;
   // 높이 계산
   const HEAD_H = 172;
@@ -123,6 +145,7 @@ async function render() {
   ctx.letterSpacing = '0px';
   ctx.fillStyle = C.paper; ctx.font = `44px ${SERIF}`;
   ctx.fillText('6성 형상 현황', PAD, PAD + 70);
+  if (pages > 1) { const tw = ctx.measureText('6성 형상 현황').width; ctx.font = `20px ${MONO}`; ctx.fillStyle = C.faint; ctx.fillText(`${page} / ${pages}`, PAD + tw + 16, PAD + 70); }
   const d = new Date();
   const today = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   let x = PAD;
@@ -132,12 +155,14 @@ async function render() {
 
   // 오른쪽 분포 칸
   ctx.font = `12px ${MONO}`;
-  const chips = groups.map((g) => ({ g, t1: ROMAN[g.p], t2: String(g.items.length) }));
+  const shown = new Set(groups.map((g) => g.p));
+  const chips = allGroups.map((g) => ({ g, t1: ROMAN[g.p], t2: String(g.items.length), on: shown.has(g.p) }));
   const chipW = (c) => 20 + ctx.measureText(c.t1).width + 6 + ctx.measureText(c.t2).width;
   let cx = W - PAD - chips.reduce((s, c) => s + chipW(c) + 6, -6);
   const cy = PAD + 82;
   for (const c of chips) {
     const w = chipW(c);
+    ctx.globalAlpha = c.on ? 1 : 0.35;
     ctx.strokeStyle = c.g.p === 5 ? C.brass : C.line; ctx.lineWidth = 1;
     ctx.strokeRect(cx + 0.5, cy + 0.5, w - 1, 27);
     ctx.fillStyle = c.g.p === 5 ? C.brassBright : C.faint; ctx.font = `12px ${MONO}`;
@@ -145,6 +170,7 @@ async function render() {
     ctx.fillStyle = c.g.p === 5 ? C.brassBright : C.paper; ctx.font = `500 12px ${MONO}`;
     ctx.fillText(c.t2, cx + 10 + ctx.measureText(c.t1).width + 6, cy + 18);
     cx += w + 6;
+    ctx.globalAlpha = 1;
   }
   ctx.fillStyle = C.line; ctx.fillRect(PAD, PAD + 132, W - PAD * 2, 1);
 
@@ -232,13 +258,27 @@ async function render() {
   return { canvas: cv, today };
 }
 
-/** 그려서 내려받는다 */
-export async function savePortrayCard() {
-  const { canvas, today } = await render();
+async function download(canvas, name) {
   const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = `6성 형상 현황 ${today.replaceAll('.', '-')}.png`;
+  a.href = url; a.download = name;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+/** 그려서 내려받는다. split: 형상 묶음 기준으로 최대 4장(트위터 한 번에 올리는 수)에 나눈다. 나눈 장 수를 돌려준다 */
+export async function savePortrayCard({ split = false } = {}) {
+  if (!split) {
+    const { canvas, today } = await render();
+    await download(canvas, `6성 형상 현황 ${today.replaceAll('.', '-')}.png`);
+    return 1;
+  }
+  const pages = splitPages(groupsNow().groups, 4);
+  for (let i = 0; i < pages.length; i++) {
+    const { canvas, today } = await render({ groups: pages[i], page: i + 1, pages: pages.length });
+    await download(canvas, `6성 형상 현황 ${today.replaceAll('.', '-')} (${i + 1}).png`);
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return pages.length;
 }
