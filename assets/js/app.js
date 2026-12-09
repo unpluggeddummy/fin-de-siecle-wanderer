@@ -19,7 +19,6 @@ const pages = {
   storms: () => import('./pages/storms.js'),
   codex: () => import('./pages/codex.js'),
   tastes: () => import('./pages/tastes.js'),
-  specimen: () => import('./pages/specimen.js'),
   transcripts: () => import('./pages/transcripts.js'),
   resonance: () => import('./pages/resonance.js'),
   dmg: () => import('./pages/dmg.js'),
@@ -217,8 +216,6 @@ function updateHeader() {
   if (txTab) txTab.hidden = !gh.hasToken(); // 대사집: 토큰을 연결한 기기에서만
   const rzTab = document.querySelector('[data-rz-tab]');
   if (rzTab) rzTab.hidden = !gh.hasToken(); // 공명 배치: 토큰을 연결한 기기에서만
-  const spTab = document.querySelector('[data-sp-tab]');
-  if (spTab) spTab.hidden = !gh.hasToken(); // 표본실: 토큰을 연결한 기기에서만
   const dmTab = document.querySelector('[data-dmg-tab]');
   if (dmTab) dmTab.hidden = !gh.hasToken(); // 딜 비교: 토큰을 연결한 기기에서만
   syncFolders(parseRoute().name);
