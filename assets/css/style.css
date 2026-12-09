@@ -1702,3 +1702,16 @@ a.st-story:hover, a.st-story:focus-visible { border-color: var(--brass); box-sha
   .sp-skill { grid-template-columns: 84px 1fr; }
   .sp-status { grid-template-columns: 96px 36px 1fr; }
 }
+
+.sp-chrono { display: grid; border: 1px solid #1d2028; font-size: 13.5px; }
+.sp-chrono-row { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 14px; padding: 10px 12px; border-top: 1px solid #1d2028; line-height: 1.65; }
+.sp-chrono-row:first-child { border-top: 0; }
+.sp-chrono-row.head { font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; color: var(--cobalt-soft); background: #0c0e13; }
+.sp-chrono-row > span:nth-child(2) { color: #b9bec7; }
+.sp-chrono-when { color: var(--cobalt-soft); font-family: var(--mono); font-size: 12px; }
+@media (max-width: 760px) {
+  .sp-chrono-row { grid-template-columns: 1fr; gap: 4px; }
+  .sp-chrono-row.head { display: none; }
+  .sp-chrono-row > span:nth-child(2)::before { content: "원작 · "; color: var(--grey); }
+  .sp-chrono-row > span:nth-child(3)::before { content: "파나르 · "; color: var(--grey); }
+}

@@ -68,6 +68,11 @@ export function render(root) {
       h('ul.sp-rel', d.relation.map((t) => h('li', t))),
       d.core?.length ? h('div.sp-core', d.core.map((t) => h('p', t))) : null,
 
+      d.chronology?.length ? [sec('Chronology', '연표'),
+        h('div.sp-chrono',
+          h('div.sp-chrono-row.head', h('span', '세계'), h('span', '원작'), h('span', '파나르')),
+          d.chronology.map(([w, a, b]) => h('div.sp-chrono-row', h('span.sp-chrono-when', w), h('span', a || '—'), h('span', b || '—'))))] : null,
+
       sec('Case history', '개인 서사'),
       h('ol.sp-story', d.story.map((s) => h('li',
         h('div.sp-era', s.era),
