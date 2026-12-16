@@ -1451,7 +1451,7 @@
   "afflatus": "mineral",
   "dmg": "reality",
   "released": true,
-  "euphoria": 0,
+  "euphoria": 1,
   "defaultSkin": 312501,
   "insightSkin": 312502,
   "skins": [
@@ -1493,7 +1493,14 @@
     "icon": "assets/img/tuning/U-shape_12.webp"
    }
   ],
-  "euphorias": [],
+  "euphorias": [
+   {
+    "id": 1,
+    "facetsId": null,
+    "name": "",
+    "icon": "assets/img/euphoria/312501.webp"
+   }
+  ],
   "version": "3.1",
   "versionEstimated": false,
   "role": "방어"

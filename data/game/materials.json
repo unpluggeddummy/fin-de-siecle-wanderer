@@ -3237,6 +3237,21 @@
       200,
       3
      ]
+    },
+    {
+     "Id": 2,
+     "Material": [
+      "Key of Reverie",
+      "Sprout of Reverie",
+      "Seed of Insight",
+      "Rhine Gold"
+     ],
+     "Quantity": [
+      12,
+      40,
+      200,
+      3
+     ]
     }
    ],
    "frequency": [
@@ -8218,7 +8233,23 @@
      ]
     }
    ],
-   "euphoria": [],
+   "euphoria": [
+    {
+     "Id": 1,
+     "Material": [
+      "Key of Reverie",
+      "Sprout of Reverie",
+      "Seed of Insight",
+      "Serpent Scepter"
+     ],
+     "Quantity": [
+      12,
+      40,
+      200,
+      3
+     ]
+    }
+   ],
    "frequency": [
     {
      "Type": "U-shape",
