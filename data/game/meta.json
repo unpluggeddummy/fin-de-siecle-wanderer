@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-16T09:12:35+00:00",
+ "updatedAt": "2026-12-17T01:25:21+00:00",
  "counts": {
   "characters": 139,
   "skins": 422,
   "psychubes": 123,
   "bulletinSeasons": 26
  },
- "krVersion": "3.9"
+ "krVersion": "4.0"
 }
