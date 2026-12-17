@@ -693,5 +693,32 @@
     "image": "assets/img/boss/v3a9_bossrush_boss3.webp"
    }
   ]
+ },
+ {
+  "id": 14009,
+  "version": "4.0",
+  "bosses": [
+   {
+    "stage": 1,
+    "type": 115,
+    "name": "탄환의 겨울",
+    "nameEn": "The Bullet-Torn Winter",
+    "image": "assets/img/boss/v4a0_bossrush_boss1.webp"
+   },
+   {
+    "stage": 2,
+    "type": 109,
+    "name": "태양의 총신",
+    "nameEn": "The Sun's Thrall",
+    "image": "assets/img/boss/v3a8_bossrush_boss1.webp"
+   },
+   {
+    "stage": 3,
+    "type": 106,
+    "name": "신앙의 이동·Ⅱ형",
+    "nameEn": "Distortion of Faith Type II",
+    "image": "assets/img/boss/v3a5_bossrush_boss1.webp"
+   }
+  ]
  }
 ]

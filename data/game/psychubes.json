@@ -1,5 +1,44 @@
 [
  {
+  "id": 1579,
+  "name": {
+   "ko": "만물에 깃드는 영적 지식",
+   "en": "Flows in All Things Alike",
+   "ja": "万物は均一に",
+   "zhCN": "灵知当齐一",
+   "zhTW": "靈知當齊一"
+  },
+  "rarity": 6,
+  "icon": "assets/img/psychube/1579.webp",
+  "skill": ""
+ },
+ {
+  "id": 1578,
+  "name": {
+   "ko": "숙명을 향한 배반",
+   "en": "To Choose Against Fate",
+   "ja": "定めに抗う選択",
+   "zhCN": "宿命之向背",
+   "zhTW": "宿命之向背"
+  },
+  "rarity": 6,
+  "icon": "assets/img/psychube/1578.webp",
+  "skill": ""
+ },
+ {
+  "id": 1577,
+  "name": {
+   "ko": "폭풍의 능선에 서서",
+   "en": "Atop the Tempest",
+   "ja": "嵐のただ中に立って",
+   "zhCN": "立于风暴脊",
+   "zhTW": "立於風暴脊"
+  },
+  "rarity": 6,
+  "icon": "assets/img/psychube/1577.webp",
+  "skill": ""
+ },
+ {
   "id": 1576,
   "name": {
    "ko": "솟구치는 마음을 품고",
@@ -935,6 +974,19 @@
   "rarity": 5,
   "icon": "assets/img/psychube/4103.webp",
   "skill": "조용한 시"
+ },
+ {
+  "id": 1451,
+  "name": {
+   "ko": "지금의 기쁨",
+   "en": "Living in the Moment",
+   "ja": "この瞬間の歓び",
+   "zhCN": "当下之喜",
+   "zhTW": "當下之喜"
+  },
+  "rarity": 5,
+  "icon": "assets/img/psychube/1451.webp",
+  "skill": ""
  },
  {
   "id": 1450,

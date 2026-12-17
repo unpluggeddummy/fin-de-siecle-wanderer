@@ -20,7 +20,8 @@
    306602,
    306603,
    306604,
-   306605
+   306605,
+   30660001
   ],
   "kb": "37",
   "nameChecked": true,
@@ -59,8 +60,8 @@
   "euphorias": [
    {
     "id": 1,
-    "facetsId": null,
-    "name": "",
+    "facetsId": 306601,
+    "name": "세상에 나누어떨어진 적 없는 수",
     "icon": "assets/img/euphoria/306601.webp"
    }
   ],
@@ -260,7 +261,7 @@
    }
   ],
   "euphorias": [],
-  "version": "3.9",
+  "version": "4.0",
   "versionEstimated": true
  },
  {
@@ -385,7 +386,65 @@
    }
   ],
   "euphorias": [],
-  "version": "3.9",
+  "version": "4.0",
+  "versionEstimated": true
+ },
+ {
+  "id": 3162,
+  "name": {
+   "ko": "Ògail",
+   "en": "Ògail",
+   "ja": "",
+   "zhCN": "诺格青枝",
+   "zhTW": ""
+  },
+  "rarity": 6,
+  "afflatus": "plant",
+  "dmg": "unknown",
+  "released": false,
+  "euphoria": 0,
+  "defaultSkin": 316201,
+  "insightSkin": 316202,
+  "skins": [
+   316201,
+   316202
+  ],
+  "kb": "Ògail",
+  "nameChecked": false,
+  "tunings": [
+   {
+    "id": 0,
+    "name": "평화",
+    "icon": "assets/img/tuning/U-shape_0.webp"
+   },
+   {
+    "id": 1,
+    "name": "광분",
+    "icon": "assets/img/tuning/U-shape_1.webp"
+   },
+   {
+    "id": 8,
+    "name": "포식",
+    "icon": "assets/img/tuning/U-shape_8.webp"
+   },
+   {
+    "id": 9,
+    "name": "고요",
+    "icon": "assets/img/tuning/U-shape_9.webp"
+   },
+   {
+    "id": 10,
+    "name": "절제",
+    "icon": "assets/img/tuning/U-shape_10.webp"
+   },
+   {
+    "id": 12,
+    "name": "편안과 태연",
+    "icon": "assets/img/tuning/U-shape_12.webp"
+   }
+  ],
+  "euphorias": [],
+  "version": "4.0",
   "versionEstimated": true
  },
  {
@@ -981,13 +1040,13 @@
   "name": {
    "ko": "드레이크",
    "en": "Drake",
-   "ja": "",
+   "ja": "ドレーク",
    "zhCN": "德雷克",
    "zhTW": "德雷克"
   },
   "rarity": 6,
   "afflatus": "beast",
-  "dmg": "unknown",
+  "dmg": "mental",
   "released": true,
   "euphoria": 0,
   "defaultSkin": 315801,
@@ -1189,7 +1248,8 @@
    302502,
    302503,
    302504,
-   302507
+   302507,
+   9001135
   ],
   "kb": "Regulus",
   "nameChecked": true,
@@ -2244,7 +2304,8 @@
   "skins": [
    313401,
    313402,
-   313403
+   313403,
+   9001133
   ],
   "kb": "Beryl",
   "nameChecked": true,
@@ -2283,8 +2344,8 @@
   "euphorias": [
    {
     "id": 1,
-    "facetsId": null,
-    "name": "",
+    "facetsId": 313401,
+    "name": "반짝이는 운명의 순간",
     "icon": "assets/img/euphoria/313401.webp"
    }
   ],
@@ -2313,7 +2374,8 @@
    304802,
    304803,
    304804,
-   304805
+   304805,
+   9001134
   ],
   "kb": "Voyager",
   "nameChecked": true,
@@ -2494,13 +2556,13 @@
   "name": {
    "ko": "사냥 서약의 마녀 릴리아",
    "en": "Huntsworn Lilya",
-   "ja": "",
+   "ja": "狩勲ウィッチ リーリャ",
    "zhCN": "狩勋女巫红弩箭",
-   "zhTW": "狩勛女巫紅弩箭"
+   "zhTW": "狩勳女巫紅弩箭"
   },
   "rarity": 6,
   "afflatus": "star",
-  "dmg": "unknown",
+  "dmg": "reality",
   "released": true,
   "euphoria": 0,
   "defaultSkin": 315501,
@@ -2562,7 +2624,7 @@
   "afflatus": "beast",
   "dmg": "reality",
   "released": true,
-  "euphoria": 1,
+  "euphoria": 2,
   "defaultSkin": 303201,
   "insightSkin": 303202,
   "skins": [
@@ -2610,6 +2672,12 @@
     "facetsId": 303201,
     "name": "운명이 기우는 방향",
     "icon": "assets/img/euphoria/303201.webp"
+   },
+   {
+    "id": 2,
+    "facetsId": 303202,
+    "name": "절체절명의 순간, 피어나는 짜릿함",
+    "icon": "assets/img/euphoria/303202.webp"
    }
   ],
   "version": "1.0",
@@ -3141,6 +3209,64 @@
   "version": "2.6",
   "versionEstimated": false,
   "role": "보조"
+ },
+ {
+  "id": 3161,
+  "name": {
+   "ko": "애슐링",
+   "en": "Aisling",
+   "ja": "アシュリン",
+   "zhCN": "爱丝琳",
+   "zhTW": "愛絲琳"
+  },
+  "rarity": 6,
+  "afflatus": "spirit",
+  "dmg": "unknown",
+  "released": true,
+  "euphoria": 0,
+  "defaultSkin": 316101,
+  "insightSkin": 316102,
+  "skins": [
+   316101,
+   316102
+  ],
+  "kb": "Aisling",
+  "nameChecked": true,
+  "tunings": [
+   {
+    "id": 0,
+    "name": "평화",
+    "icon": "assets/img/tuning/Z-shape_0.webp"
+   },
+   {
+    "id": 5,
+    "name": "이해",
+    "icon": "assets/img/tuning/Z-shape_5.webp"
+   },
+   {
+    "id": 4,
+    "name": "정성",
+    "icon": "assets/img/tuning/Z-shape_4.webp"
+   },
+   {
+    "id": 11,
+    "name": "연민",
+    "icon": "assets/img/tuning/Z-shape_11.webp"
+   },
+   {
+    "id": 12,
+    "name": "편안과 태연",
+    "icon": "assets/img/tuning/Z-shape_12.webp"
+   },
+   {
+    "id": 13,
+    "name": "순환 균형",
+    "icon": "assets/img/tuning/Z-shape_13.webp"
+   }
+  ],
+  "euphorias": [],
+  "version": "4.0",
+  "versionEstimated": true
  },
  {
   "id": 3110,
@@ -3916,7 +4042,8 @@
    308801,
    308802,
    308803,
-   308804
+   308804,
+   30880001
   ],
   "kb": "Semmelweis",
   "nameChecked": true,
@@ -4421,7 +4548,8 @@
    311702,
    311703,
    311704,
-   311705
+   311705,
+   9001136
   ],
   "kb": "Kiperina",
   "nameChecked": true,
@@ -5412,7 +5540,8 @@
   "skins": [
    309101,
    309102,
-   309103
+   309103,
+   9001137
   ],
   "kb": "Lorelei",
   "nameChecked": true,
@@ -5526,7 +5655,7 @@
   "afflatus": "star",
   "dmg": "mental",
   "released": true,
-  "euphoria": 1,
+  "euphoria": 2,
   "defaultSkin": 304101,
   "insightSkin": 304102,
   "skins": [
@@ -5575,6 +5704,12 @@
     "facetsId": 304101,
     "name": "수정처럼 맑은 내일",
     "icon": "assets/img/euphoria/304101.webp"
+   },
+   {
+    "id": 2,
+    "facetsId": 304102,
+    "name": "눈부신 승리의 길",
+    "icon": "assets/img/euphoria/304102.webp"
    }
   ],
   "version": "1.0",
@@ -5818,6 +5953,64 @@
   "version": "1.0",
   "versionEstimated": false,
   "role": "방어"
+ },
+ {
+  "id": 3167,
+  "name": {
+   "ko": "보제토",
+   "en": "Bozzetto",
+   "ja": "ポツェッティ",
+   "zhCN": "波泽蒂",
+   "zhTW": "波澤蒂"
+  },
+  "rarity": 5,
+  "afflatus": "mineral",
+  "dmg": "unknown",
+  "released": true,
+  "euphoria": 0,
+  "defaultSkin": 316701,
+  "insightSkin": 316702,
+  "skins": [
+   316701,
+   316702
+  ],
+  "kb": "Bozzetto",
+  "nameChecked": true,
+  "tunings": [
+   {
+    "id": 0,
+    "name": "평화",
+    "icon": "assets/img/tuning/Cross_0.webp"
+   },
+   {
+    "id": 5,
+    "name": "이해",
+    "icon": "assets/img/tuning/Cross_5.webp"
+   },
+   {
+    "id": 4,
+    "name": "정성",
+    "icon": "assets/img/tuning/Cross_4.webp"
+   },
+   {
+    "id": 14,
+    "name": "불시의 의아함",
+    "icon": "assets/img/tuning/Cross_14.webp"
+   },
+   {
+    "id": 2,
+    "name": "희망",
+    "icon": "assets/img/tuning/Cross_2.webp"
+   },
+   {
+    "id": 6,
+    "name": "순식간의 광증",
+    "icon": "assets/img/tuning/Cross_6.webp"
+   }
+  ],
+  "euphorias": [],
+  "version": "4.0",
+  "versionEstimated": true
  },
  {
   "id": 3060,
@@ -6950,7 +7143,7 @@
   },
   "rarity": 4,
   "afflatus": "beast",
-  "dmg": "unknown",
+  "dmg": "reality",
   "released": true,
   "euphoria": 0,
   "defaultSkin": 316301,
@@ -6997,6 +7190,33 @@
   "version": "4.0",
   "versionEstimated": false,
   "role": "공격"
+ },
+ {
+  "id": 3999,
+  "name": {
+   "ko": "남겨진 영상",
+   "en": "Residual Reflection",
+   "ja": "残像の面影",
+   "zhCN": "残留影像",
+   "zhTW": "殘留影像"
+  },
+  "rarity": 4,
+  "afflatus": "star",
+  "dmg": "mental",
+  "released": true,
+  "euphoria": 0,
+  "defaultSkin": 399901,
+  "insightSkin": 399902,
+  "skins": [
+   399901,
+   399902
+  ],
+  "kb": null,
+  "nameChecked": true,
+  "tunings": [],
+  "euphorias": [],
+  "version": "4.0",
+  "versionEstimated": true
  },
  {
   "id": 3151,
