@@ -2374,6 +2374,22 @@
    "psychubes": [
     1576
    ]
+  },
+  "3158": {
+   "owned": false,
+   "level": 1,
+   "insight": 0,
+   "resonance": 1,
+   "portray": 0,
+   "euphoria": 0,
+   "euphorias": [],
+   "euphoriaLevel": 0,
+   "tuning": null,
+   "tunings": [],
+   "psychubes": [],
+   "skin": 315802,
+   "spectrum": "",
+   "note": ""
   }
  },
  "nameOverrides": {},
