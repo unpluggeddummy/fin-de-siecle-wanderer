@@ -15,6 +15,7 @@ import io
 import json
 import os
 import re
+import urllib.parse
 
 import requests
 from PIL import Image
@@ -26,9 +27,12 @@ MAX_W, QUALITY = 1600, 90
 
 def candidates(s):
     en = ((s.get("name") or {}).get("en") or "").strip()
-    if not en:
+    # 위키 문서 이름(대소문자가 게임 데이터와 다를 수 있음, 예: "Pa gur yv y porthaur? (Event)")
+    w = urllib.parse.unquote((s.get("wiki") or "").rsplit("/wiki/", 1)[-1]).replace("_", " ").strip()
+    if not en and not w:
         return []
-    names = [en, re.sub(r"\s*\(Event\)\s*$", "", en, flags=re.I)]
+    names = [x for x in (en, w) if x]
+    names += [re.sub(r"\s*\(Event\)\s*$", "", n, flags=re.I) for n in names]
     names += [n.rstrip("?!.") for n in names]
     out = []
     for n in names:
