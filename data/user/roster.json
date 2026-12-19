@@ -2315,6 +2315,24 @@
    "spectrum": "",
    "note": ""
   },
+  "3155": {
+   "owned": true,
+   "level": 60,
+   "insight": 3,
+   "resonance": 10,
+   "portray": 2,
+   "euphoria": 0,
+   "euphorias": [],
+   "euphoriaLevel": 0,
+   "tuning": null,
+   "tunings": [],
+   "psychubes": [
+    1577
+   ],
+   "skin": 315502,
+   "spectrum": "",
+   "note": ""
+  },
   "3156": {
    "owned": true,
    "level": 60,
