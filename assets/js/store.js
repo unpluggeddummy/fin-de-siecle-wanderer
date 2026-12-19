@@ -98,9 +98,15 @@ export async function loadAll() {
   }
   // 한섭 공식 모집 배너(한국어 식자)가 있으면 그걸 먼저
   const krb = await getJSON('data/game/kr-banners.json').catch(() => null);
-  for (const v of versions) for (const s of v.summons || []) {
-    const b = krb?.banners?.[s.id];
-    if (b) { s.banner = b; s.bannerSrc = 'kr'; }
+  for (const v of versions) {
+    // 한섭 기준: 그 버전 한섭에 없는 모집은 빼고, 기간·선택 캐릭터 등은 한섭 공지대로 (kr-banners.json 의 krHide / krPatch)
+    if (v.summons) v.summons = v.summons.filter((s) => !krb?.krHide?.[s.id]);
+    for (const s of v.summons || []) {
+      const fix = krb?.krPatch?.[s.id];
+      if (fix) Object.assign(s, fix);
+      const b = krb?.banners?.[s.id];
+      if (b) { s.banner = b; s.bannerSrc = 'kr'; }
+    }
   }
   // 복각은 언제 다시 열려도 처음 등장했을 때의 배너로 (같은 이름, 아니면 같은 6성 하나짜리 픽업)
   const firstBanner = new Map();
