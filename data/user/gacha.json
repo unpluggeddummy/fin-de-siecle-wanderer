@@ -344,6 +344,17 @@
    ],
    "note": "",
    "ref": "3.9:pool39111"
+  },
+  {
+   "id": "mxturepthq2in",
+   "ref": "4.0:pool40161",
+   "name": "변함없는 자의 항해",
+   "type": "한정",
+   "start": "2026-12-17",
+   "version": "4.0",
+   "pulls": 90,
+   "results": [],
+   "note": ""
   }
  ],
  "wishlist": [
