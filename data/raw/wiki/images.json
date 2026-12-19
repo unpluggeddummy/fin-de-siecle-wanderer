@@ -5038,5 +5038,12 @@
 "max_w": 1600,
 "max_h": null,
 "quality": 90
+},
+{
+"url": "https://static.wikia.nocookie.net/reverse1999/images/6/6e/Pa_gur_yv_y_porthaur%3F_Banner.png",
+"dst": "assets/img/story/mainevent-pa-gur-yv-y-porthaur.webp",
+"max_w": 1600,
+"max_h": null,
+"quality": 90
 }
 ]
