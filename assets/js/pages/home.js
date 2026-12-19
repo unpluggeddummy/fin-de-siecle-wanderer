@@ -217,7 +217,7 @@ function sideCards(p, editing) {
     hidden.has('records') ? null : h('section.side-card.rec-slim', recordsCard(), editing ? xBtn('기록 현황 숨기기', () => toggle('records')) : null),
     wrap('version', '현재 버전 · 한섭', 'Now', '#/timeline', versionCard()),
     wrap('bulletin', '갈기의 게시판', 'Bulletin', '#/bulletin', bulletinCard()),
-    wrap('pickup', '다음 한섭 픽업', 'Next Summon', '#/gacha', pickupCard()),
+    wrap('pickup', nextPickupInfo()?.now ? '지금 한섭 픽업' : '다음 한섭 픽업', nextPickupInfo()?.now ? 'Now Summoning' : 'Next Summon', '#/gacha', pickupCard()),
   ];
   return h('div.side-cards', cards,
     editing && hidden.size ? h('div.side-restore', SIDE.filter(([k]) => hidden.has(k)).map(([k, l]) => addBtn(`${l} 카드 다시 보기`, () => toggle(k)))) : null);
@@ -265,8 +265,8 @@ function pickupCard() {
   const short = n.worst - n.have;
   return h('a.side-pick', { href: '#/gacha' },
     n.s.banner ? h('span.sp-img' + (n.s.bannerSrc === 'kr' ? '.kr' : ''), n.s.bannerSrc === 'kr' ? null : h('img.fillbg', { src: n.s.banner, alt: '' }), img(n.s.banner, '')) : null,
-    h('span.sp-head', h('b', n.name), h('em', `D-${n.days}`)),
-    h('span.sp-sub', `${n.v.id} · ${n.start} 시작`),
+    h('span.sp-head', h('b', n.name), h('em', n.now ? `D-${n.days} 남음` : `D-${n.days}`)),
+    h('span.sp-sub', n.now ? `${n.v.id} · ${n.start} ~ ${n.end} 진행 중` : `${n.v.id} · ${n.start} 시작`),
     h('span.sp-nums',
       h('span', h('small', '지금 재화'), h('b', `${fmt(n.have)}회`)),
       h('span', h('small', '확정까지'), h('b', { style: { color: short > 0 ? '#f0b4a5' : 'var(--teal)' } }, short > 0 ? `−${fmt(short)}회` : '충분'))));

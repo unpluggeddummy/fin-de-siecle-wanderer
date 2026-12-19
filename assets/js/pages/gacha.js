@@ -167,52 +167,56 @@ function editWish(i) {
   const d = drawer({ title: '위시리스트', body, foot, onClose: () => rerender() });
 }
 
-/** 다음 한섭 한정 픽업까지 — 연대기의 한섭 일정과 지금 재화·천장으로 */
-export function nextPickupInfo(g = store.state.user.gacha, limit = g.pityLimit || 70) {
+/** 한섭 한정 픽업 찾기: 오늘 열려 있는 것(now)과 아직 안 열린 가장 가까운 것(next) */
+function findPickups() {
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const ups = [];
+  const now = [], next = [];
   for (const v of allVersions()) for (const s of v.summons || []) {
-    const m = /(\d{4}-\d{2}-\d{2})/.exec(s.kr || s.time || '');
-    if (!m || m[1] <= today || !(s.kind === 'pickup' || s.kind === 'collab' || (s.six || []).length)) continue;
-    ups.push({ v, s, start: m[1] });
+    if (!(s.kind === 'pickup' || s.kind === 'collab' || (s.six || []).length)) continue;
+    const m = /(\d{4}-\d{2}-\d{2})(?:\s*~\s*(\d{4}-\d{2}-\d{2}))?/.exec(s.kr || s.time || '');
+    if (!m) continue;
+    const it = { v, s, start: m[1], end: m[2] || null };
+    if (m[1] > today) next.push(it);
+    else if (m[2] && today < m[2]) now.push(it);
   }
-  ups.sort((a, b) => a.start.localeCompare(b.start));
-  const nx = ups[0];
+  next.sort((a, b) => a.start.localeCompare(b.start));
+  // 여럿 열려 있으면 복각보다 신규, 그다음 늦게 열린 것 (예: 4.0 릴리아 > 베릴 복각)
+  const isRerun = (x) => x.s.rerun || /\(복각\)/.test(x.s.name?.ko || '');
+  now.sort((a, b) => (isRerun(a) - isRerun(b)) || b.start.localeCompare(a.start));
+  return { today, now: now[0] || null, next: next[0] || null };
+}
+const dayDiff = (a, b) => Math.round((new Date(a) - new Date(b)) / 864e5);
+
+/** 지금 한섭 한정 픽업(열려 있으면) 또는 다음 픽업 — 지금 재화·천장으로. now: true 면 days 는 끝나는 날까지 */
+export function nextPickupInfo(g = store.state.user.gacha, limit = g.pityLimit || 70) {
+  const { today, now, next } = findPickups();
+  const nx = now || next;
   if (!nx) return null;
-  const days = Math.round((new Date(nx.start) - new Date(today)) / 864e5);
+  const days = now ? dayDiff(now.end, today) : dayDiff(nx.start, today);
   const have = Math.floor(estimatePulls(g));
   const worst = Math.max(0, limit - (g.pity || 0)) + (g.guaranteed ? 0 : limit);
-  return { ...nx, days, have, worst, six: (nx.s.six || []).map((id) => store.charById(id)).filter(Boolean), name: nx.s.name?.ko || nx.s.name?.en || '' };
+  return { ...nx, now: !!now, after: now ? next : null, days, have, worst, six: (nx.s.six || []).map((id) => store.charById(id)).filter(Boolean), name: nx.s.name?.ko || nx.s.name?.en || '' };
 }
 
 function nextPickup(g, limit) {
-  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const ups = [];
-  for (const v of allVersions()) for (const s of v.summons || []) {
-    const m = /(\d{4}-\d{2}-\d{2})/.exec(s.kr || s.time || '');
-    if (!m || m[1] <= today || !(s.kind === 'pickup' || s.kind === 'collab' || (s.six || []).length)) continue;
-    ups.push({ v, s, start: m[1] });
-  }
-  ups.sort((a, b) => a.start.localeCompare(b.start));
-  const nx = ups[0];
-  if (!nx) return null;
-  const days = Math.round((new Date(nx.start) - new Date(today)) / 864e5);
-  const have = Math.floor(estimatePulls(g));
-  const toSix = Math.max(0, limit - (g.pity || 0));
-  const worst = toSix + (g.guaranteed ? 0 : limit);  // 픽업 확정까지 최악
-  const six = (nx.s.six || []).map((id) => store.charById(id)).filter(Boolean);
-  const name = nx.s.name?.ko || nx.s.name?.en || six.map((c) => store.charName(c)).join(', ');
+  const info = nextPickupInfo(g, limit);
+  if (!info) return null;
+  const { v, start, end, days, have, worst, six } = info;
+  const nx = info;
+  const name = info.name || six.map((c) => store.charName(c)).join(', ');
   return h('section.panel.next-pick',
-    h('div.panel-head', h('h3', '다음 한섭 픽업까지')),
+    h('div.panel-head', h('h3', info.now ? '지금 한섭 픽업' : '다음 한섭 픽업까지')),
     h('div', { style: { display: 'flex', gap: '12px', alignItems: 'center' } },
       six.length ? h('span', six.map((c) => face(c.id))) : null,
-      h('div', h('a', { href: `#/timeline/${nx.v.id}` }, h('b', name)), h('div.faint', { style: { fontSize: '13px' } }, `${nx.v.id} · ${nx.start} 시작`))),
+      h('div', h('a', { href: `#/timeline/${nx.v.id}` }, h('b', name)), h('div.faint', { style: { fontSize: '13px' } }, info.now ? `${v.id} · ${start} ~ ${end} 진행 중` : `${v.id} · ${start} 시작`))),
     h('div.row',
-      h('div', h('small', '남은 날'), h('b.big', `D-${days}`)),
+      h('div', h('small', info.now ? '끝나기까지' : '남은 날'), h('b.big', `D-${days}`)),
       h('div', h('small', '지금 재화로'), h('b.big', `${fmt(have)}회`)),
       h('div', h('small', g.guaranteed ? '픽업 확정까지 (최대)' : '픽업 확정까지 (최악, 반천장 실패 포함)'), h('b.big', `${fmt(worst)}회`)),
       h('div', h('small', have >= worst ? '확정까지 여유' : '확정까지 부족'), h('b.big', { style: { color: have >= worst ? 'var(--teal)' : '#f0b4a5' } }, `${have >= worst ? '+' : '−'}${fmt(Math.abs(have - worst))}회`)),
       have < worst && days > 0 ? h('div', h('small', '하루에 모아야 할 양'), h('b.big', `${(Math.ceil((worst - have) / days * 10) / 10)}회`)) : null,
     ),
+    info.after ? h('p.faint', { style: { margin: '10px 0 0', fontSize: '13px' } }, '다음 픽업: ',
+      h('a', { href: `#/timeline/${info.after.v.id}` }, info.after.s.name?.ko || ''), ` · ${info.after.start} 시작 (D-${dayDiff(info.after.start, findPickups().today)})`) : null,
   );
 }
