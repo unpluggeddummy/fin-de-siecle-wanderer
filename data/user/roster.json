@@ -693,7 +693,7 @@
     5
    ],
    "psychube": 1547,
-   "skin": 304804,
+   "skin": 304805,
    "spectrum": "",
    "note": ""
   },
@@ -752,7 +752,7 @@
    "level": 60,
    "insight": 3,
    "resonance": 10,
-   "portray": 3,
+   "portray": 4,
    "euphoria": 1,
    "euphoriaLevel": 4,
    "psychube": 1439,
@@ -992,9 +992,8 @@
    "insight": 3,
    "resonance": 15,
    "portray": 5,
-   "euphoria": 0,
-   "euphoriaLevel": 0,
-   "psychube": 1539,
+   "euphoria": 1,
+   "euphoriaLevel": 4,
    "skin": 306604,
    "spectrum": "",
    "modulation": "",
@@ -1002,7 +1001,13 @@
    "tunings": [
     2
    ],
-   "tuning": 2
+   "tuning": 2,
+   "euphorias": [
+    1
+   ],
+   "psychubes": [
+    1579
+   ]
   },
   "3070": {
    "owned": true,
@@ -1349,7 +1354,7 @@
    "tuning": null,
    "tunings": [],
    "psychube": null,
-   "skin": 309102,
+   "skin": 309103,
    "spectrum": "",
    "note": ""
   },
@@ -1804,7 +1809,7 @@
     1
    ],
    "psychube": 1547,
-   "skin": 311704,
+   "skin": 311705,
    "spectrum": "",
    "note": ""
   },
@@ -2021,15 +2026,17 @@
    "insight": 3,
    "resonance": 15,
    "portray": 5,
-   "euphoria": 0,
-   "euphorias": [],
-   "euphoriaLevel": 0,
+   "euphoria": 1,
+   "euphorias": [
+    1
+   ],
+   "euphoriaLevel": 4,
    "tuning": 4,
    "tunings": [
     4
    ],
    "psychube": 1515,
-   "skin": 313402,
+   "skin": 313403,
    "spectrum": "",
    "note": ""
   },
@@ -2261,7 +2268,7 @@
     5
    ],
    "psychube": 1569,
-   "skin": 314702,
+   "skin": 314704,
    "spectrum": "",
    "note": ""
   },
@@ -2319,17 +2326,19 @@
    "owned": true,
    "level": 60,
    "insight": 3,
-   "resonance": 10,
-   "portray": 2,
+   "resonance": 15,
+   "portray": 5,
    "euphoria": 0,
    "euphorias": [],
    "euphoriaLevel": 0,
-   "tuning": null,
-   "tunings": [],
+   "tuning": 2,
+   "tunings": [
+    2
+   ],
    "psychubes": [
     1577
    ],
-   "skin": 315502,
+   "skin": 315503,
    "spectrum": "",
    "note": ""
   },
