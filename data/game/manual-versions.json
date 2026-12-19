@@ -382,7 +382,10 @@
      "six": [
       3134
      ],
-     "five": [],
+     "five": [
+      3061,
+      3071
+     ],
      "rerun": true,
      "source": "manual",
      "kr": "2026-12-18 ~ 2027-01-07",
@@ -402,7 +405,15 @@
      "source": "manual",
      "banner": "assets/img/summon/a5-4.0-m-ripples.webp",
      "bannerSrc": "asset",
-     "kr": "2026-12-17 ~ 2027-01-28"
+     "kr": "2026-12-17 ~ 2027-01-28",
+     "choices": [
+      3066,
+      3032,
+      3048,
+      3081,
+      3094,
+      3025
+     ]
     },
     {
      "id": "4.0:m-memory",
@@ -423,7 +434,7 @@
      "pick": 1,
      "source": "manual",
      "kr": "2027-01-01 ~ 2027-01-22",
-     "krNote": "한정 5명 중 1명 선택, 확정 획득 규칙 공유"
+     "krNote": "한정 5명 중 1명 선택, 확정 횟수 단독 집계"
     },
     {
      "id": "4.0:m-drake",
@@ -435,7 +446,10 @@
      "six": [
       3158
      ],
-     "five": [],
+     "five": [
+      3112,
+      3075
+     ],
      "rerun": false,
      "source": "manual",
      "banner": "assets/img/summon/a5-4.0-m-drake.webp",
