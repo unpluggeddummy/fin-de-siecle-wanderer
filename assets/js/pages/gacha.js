@@ -2,7 +2,7 @@
 import { h, fill, fmt, drawer, field, uid, toast } from '../ui.js';
 import * as store from '../store.js';
 import { rerender } from '../app.js';
-import { face, charSelect } from '../components.js';
+import { face, charSelect, ROMAN } from '../components.js';
 import { allVersions } from './timeline.js';
 
 const TYPES = ['한정', '상시', '복각', '신규 유저', '기타'];
@@ -167,8 +167,31 @@ function editWish(i) {
   const d = drawer({ title: '위시리스트', body, foot, onClose: () => rerender() });
 }
 
-/** 한섭 한정 픽업 찾기: 오늘 열려 있는 것(now)과 아직 안 열린 가장 가까운 것(next) */
-function findPickups() {
+/** 목표 형상 글('p5', '형상 Ⅱ', '3형', '명함')을 숫자로. 못 읽으면 5 */
+export function goalLevel(text) {
+  const t = String(text || '');
+  if (/명함/.test(t)) return 0;
+  const r = ROMAN.findIndex((x, i) => i && t.includes(x));
+  if (r > 0) return r;
+  const m = /(?:p|형상)\s*([0-5])(?!\d)|(?<!\d)([0-5])\s*형/i.exec(t);
+  return m ? +(m[1] ?? m[2]) : 5;
+}
+const wishOf = (g, id) => (g.wishlist || []).find((w) => +w.char === +id);
+const isRerun = (x) => !!x.s.rerun || /\(복각\)/.test(x.s.name?.ko || '');
+
+/** 이 픽업을 마쳤는지: 직접 표시한 값(pickupDone)이 먼저, 없으면 픽업 6성이 모두 목표 형상(위시리스트, 없으면 Ⅴ)에 닿았는지.
+ *  신규 픽업은 그 배너에 돌린 기록도 있어야 한다 — 출시 전에 출품작을 미리 Ⅴ로 적어 둔 경우를 거른다. */
+function pickupFinished(g, it) {
+  const mark = g.pickupDone?.[it.s.id];
+  if (typeof mark === 'boolean') return mark;
+  const six = it.s.six || [];
+  if (!six.length) return false;
+  const reached = six.every((id) => { const r = store.charRecord(id); return r?.owned && (+r.portray || 0) >= goalLevel(wishOf(g, id)?.goal); });
+  return reached && (isRerun(it) || g.banners.some((b) => b.ref === it.s.id && +b.pulls > 0));
+}
+
+/** 한섭 한정 픽업 찾기: 오늘 열려 있고 아직 안 끝낸 것(now), 아직 안 열린 가장 가까운 것(next), 열려 있지만 마친 것(done) */
+function findPickups(g = store.state.user.gacha) {
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const now = [], next = [];
   for (const v of allVersions()) for (const s of v.summons || []) {
@@ -181,22 +204,28 @@ function findPickups() {
   }
   next.sort((a, b) => a.start.localeCompare(b.start));
   // 여럿 열려 있으면 복각보다 신규, 그다음 늦게 열린 것 (예: 4.0 릴리아 > 베릴 복각)
-  const isRerun = (x) => x.s.rerun || /\(복각\)/.test(x.s.name?.ko || '');
   now.sort((a, b) => (isRerun(a) - isRerun(b)) || b.start.localeCompare(a.start));
-  return { today, now: now[0] || null, next: next[0] || null };
+  const done = now.filter((x) => pickupFinished(g, x));
+  const open = now.filter((x) => !done.includes(x));
+  // 신규를 마쳤으면 복각으로 돌아가지 않고 다음 픽업으로 (위시리스트에 있는 복각은 예외)
+  const freshDone = done.some((x) => !isRerun(x));
+  const cur = open.find((x) => !freshDone || !isRerun(x) || (x.s.six || []).some((id) => wishOf(g, id)));
+  return { today, now: cur || (next.length ? null : now[0]) || null, next: next[0] || null, done };
 }
 const dayDiff = (a, b) => Math.round((new Date(a) - new Date(b)) / 864e5);
 
 /** 지금 한섭 한정 픽업(열려 있으면) 또는 다음 픽업 — 지금 재화·천장으로. now: true 면 days 는 끝나는 날까지 */
 export function nextPickupInfo(g = store.state.user.gacha, limit = g.pityLimit || 70) {
-  const { today, now, next } = findPickups();
+  const { today, now, next, done } = findPickups(g);
   const nx = now || next;
   if (!nx) return null;
   const days = now ? dayDiff(now.end, today) : dayDiff(nx.start, today);
   const have = Math.floor(estimatePulls(g));
   const worst = Math.max(0, limit - (g.pity || 0)) + (g.guaranteed ? 0 : limit);
-  return { ...nx, now: !!now, after: now ? next : null, days, have, worst, six: (nx.s.six || []).map((id) => store.charById(id)).filter(Boolean), name: nx.s.name?.ko || nx.s.name?.en || '' };
+  return { ...nx, now: !!now, after: now ? next : null, done, days, have, worst, six: (nx.s.six || []).map((id) => store.charById(id)).filter(Boolean), name: nx.s.name?.ko || nx.s.name?.en || '' };
 }
+
+const markPickup = (id, v) => store.update('gacha', (s) => { (s.pickupDone ||= {})[id] = v; });
 
 function nextPickup(g, limit) {
   const info = nextPickupInfo(g, limit);
@@ -218,5 +247,9 @@ function nextPickup(g, limit) {
     ),
     info.after ? h('p.faint', { style: { margin: '10px 0 0', fontSize: '13px' } }, '다음 픽업: ',
       h('a', { href: `#/timeline/${info.after.v.id}` }, info.after.s.name?.ko || ''), ` · ${info.after.start} 시작 (D-${dayDiff(info.after.start, findPickups().today)})`) : null,
+    info.done.filter((x) => !isRerun(x) || g.pickupDone?.[x.s.id]).map((x) => h('p.faint', { style: { margin: '10px 0 0', fontSize: '13px' } }, `마친 픽업: ${x.s.name?.ko || x.s.name?.en || ''} · ~ ${x.end} `,
+      h('button.btn.small.ghost.edit-only', { type: 'button', onclick: () => markPickup(x.s.id, false) }, '아직 뽑는 중이에요'))),
+    info.now && !info.done.some((x) => x.s.id === nx.s.id) ? h('p.edit-only', { style: { margin: '10px 0 0' } },
+      h('button.btn.small', { type: 'button', onclick: () => markPickup(nx.s.id, true) }, '이 픽업은 마쳤어요')) : null,
   );
 }
