@@ -5,15 +5,15 @@
  "currencies": [
   {
    "name": "순결의 빗방울",
-   "amount": 7250
+   "amount": 12720
   },
   {
    "name": "순수의 빗방울",
-   "amount": 495
+   "amount": 655
   },
   {
    "name": "모노로그",
-   "amount": 15
+   "amount": 73
   }
  ],
  "banners": [
@@ -352,18 +352,47 @@
    "type": "한정",
    "start": "2026-12-17",
    "version": "4.0",
-   "pulls": 90,
-   "results": [],
-   "note": ""
+   "pulls": 200,
+   "results": [
+    {
+     "char": 3155,
+     "at": 28
+    },
+    {
+     "char": 3088,
+     "at": 89,
+     "lost": true
+    },
+    {
+     "char": 3155,
+     "at": 104
+    },
+    {
+     "char": 3155,
+     "at": 106
+    },
+    {
+     "char": 3155,
+     "at": 164
+    },
+    {
+     "char": 3052,
+     "at": 166,
+     "lost": true
+    },
+    {
+     "char": 3155,
+     "at": 182
+    },
+    {
+     "char": 3155,
+     "at": 200
+    }
+   ],
+   "note": "사냥 서양의 마녀 릴리아 200번 안에 풀형 성공;"
   }
  ],
  "wishlist": [
-  {
-   "char": 3155,
-   "when": "",
-   "goal": "p5",
-   "note": ""
-  },
   {
    "char": 3158,
    "when": "",
