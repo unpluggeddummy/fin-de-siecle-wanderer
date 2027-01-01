@@ -2385,11 +2385,11 @@
    ]
   },
   "3158": {
-   "owned": true,
-   "level": 60,
+   "owned": false,
+   "level": 30,
    "insight": 3,
    "resonance": 15,
-   "portray": 5,
+   "portray": 0,
    "euphoria": 0,
    "euphorias": [],
    "euphoriaLevel": 0,
